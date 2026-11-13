@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mohammad Assaf · AI Engineer</title>
+<meta name="description" content="AI engineer working on RAG, agents and evaluation. Every claim on this page cites a source.">
+<link rel="canonical" href="https://mohammadmassaf.github.io/">
+<!-- Link previews (LinkedIn, WhatsApp, Slack, X) -->
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mohammadmassaf.github.io/">
+<meta property="og:title" content="Mohammad Assaf · AI Engineer">
+<meta property="og:description" content="I build AI that has to show its sources. RAG, agents and evaluation, with every claim cited.">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:,">
+<script>
+  // Set the theme before first paint. Saved choice wins, then the system setting, then dark.
+  (function () {
+    var t = null;
+    try { t = localStorage.getItem('theme'); } catch (e) {}
+    if (t !== 'light' && t !== 'dark') {
+      t = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+    }
+    document.documentElement.setAttribute('data-theme', t);
+  })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=Instrument+Serif:ital@0;1&amp;display=swap">
+<link rel="stylesheet" href="styles.css">
+<script src="main.js" defer></script>
+</head>
+<body>
+
+<!-- 1. TOP BAR AND HERO -->
+<header class="site-header">
+  <div class="container hero-stack">
+    <nav class="topbar" aria-label="Sections">
+      <span class="k k-ink">Evidence file · M. Assaf</span>
+      <div class="topbar-links">
+        <a class="nav" href="#flagship">Case study</a>
+        <a class="nav" href="#projects">Projects</a>
+        <a class="nav" href="#process">Process</a>
+        <a class="nav" href="#skills">Skills</a>
+        <a class="nav" href="#contact">Contact</a>
+        <button type="button" class="nav theme-switch" id="theme-switch" hidden>Light mode</button>
+      </div>
+    </nav>
+
+    <div class="hero">
+      <div class="hero-main">
+        <p class="k k-accent">AI Engineer — RAG, agents and evaluation</p>
+        <h1 class="serif hero-name">Mohammad Assaf</h1>
+        <p class="serif hero-claim cs"><s class="strike-draw">I build AI apps</s><br>I build AI that has to show its sources.</p>
+        <p class="lead hero-lead cs">I build AI systems that prove their answers,<span class="cite"><button type="button" class="cite-m" data-cite="1">[1]</button></span> and I measure whether they do.<span class="cite"><button type="button" class="cite-m" data-cite="2">[2]</button></span></p>
+        <div class="btn-row">
+          <a class="btn btn-p" href="#projects">View projects</a>
+          <a class="btn" href="https://github.com/mohammadmassaf">GitHub</a>
+          <a class="btn" href="https://www.linkedin.com/in/mohammad-assaf-1b9668349/">LinkedIn</a>
+          <a class="btn" href="assets/Mohammad_Assaf_CV.pdf" download>Download CV</a>
+        </div>
+      </div>
+
+      <aside class="notes" aria-label="Margin notes">
+        <div class="stack gap-4 cs">
+          <p class="k">Status</p>
+          <p>3rd-year CS student · open to AI engineering internships</p>
+        </div>
+        <div class="stack gap-4">
+          <p class="k">How to read this page</p>
+          <p>Each amber marker is a citation. Hover, tap or focus a marker to see its proof.</p>
+        </div>
+        <div class="stack gap-4">
+          <p class="k">Struck text</p>
+          <p><s>A claim I cannot prove.</s> I do not make it.</p>
+        </div>
+      </aside>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<!-- 2. FLAGSHIP CASE STUDY -->
+<section id="flagship" class="section section-strong" aria-labelledby="flagship-title">
+  <div class="sec-grid">
+    <div class="sec-label"><p class="k k-accent">§ 02</p><p class="k">Flagship case study</p></div>
+    <div class="sec-body gap-lg">
+
+      <!-- Title block -->
+      <div class="stack gap-20">
+        <h2 class="serif cs-title" id="flagship-title">Grounded Forge</h2>
+        <p class="serif cs-tagline cs">Every claim cites a source; a Critic strikes <s>the rest</s>.<span class="cite"><button type="button" class="cite-m" data-cite="3">[3]</button></span></p>
+        <div class="btn-row">
+          <a class="btn btn-p" href="https://huggingface.co/spaces/mohammad778/grounded-forge">Live demo</a>
+          <a class="btn" href="https://github.com/mohammadmassaf/GroundedForge">Repo</a>
+        </div>
+      </div>
+
+      <!-- What it does -->
+      <div class="stack gap-20">
+        <h3 class="k">What it does</h3>
+        <p class="lead cs" style="max-width: 680px">Grounded Forge turns your own documents into cited artifacts.<span class="cite"><button type="button" class="cite-m" data-cite="1" data-note="The demo runs over three public RFCs, so anyone can check its citations.">[1]</button></span></p>
+        <div class="grid">
+          <div class="mode-card">
+            <p class="k">Study mode</p>
+            <p class="serif">Course PDFs become a cited quiz.</p>
+          </div>
+          <div class="mode-card">
+            <p class="k">Job mode</p>
+            <p class="serif">Git history and notes become cited CV bullets and interview answers.</p>
+          </div>
+        </div>
+        <p class="cs" style="font-size: 16px"><s>Two apps.</s> Both modes share one engine.</p>
+      </div>
+
+      <!-- How it works -->
+      <div class="stack gap-20">
+        <h3 class="k">How it works · five steps</h3>
+        <div class="pipe-wrap">
+          <ol class="pipe" id="pipe">
+            <li class="step" style="--i: 0">
+              <p class="mono step-num"><span>01</span><span class="step-arrow" aria-hidden="true"></span></p>
+              <p class="serif step-name">Ingest</p>
+              <p class="step-text">Your own documents: course PDFs, git history and notes.</p>
+            </li>
+            <li class="step" style="--i: 1">
+              <p class="mono step-num"><span>02</span><span class="step-arrow" aria-hidden="true"></span></p>
+              <p class="serif step-name">Retrieve</p>
+              <p class="step-text">BM25 plus local embeddings in ChromaDB, then a cross-encoder reranker.</p>
+            </li>
+            <li class="step" style="--i: 2">
+              <p class="mono step-num"><span>03</span><span class="step-arrow" aria-hidden="true"></span></p>
+              <p class="serif step-name">Generate</p>
+              <p class="step-text">The Generator sees only retrieved chunks and cites chunk IDs.</p>
+            </li>
+            <li class="step step-critic" style="--i: 3">
+              <p class="mono step-num"><span>04</span><span class="step-arrow" aria-hidden="true"></span></p>
+              <p class="serif step-name">Critic</p>
+              <p class="step-text">Checks each claim against its cited evidence. Strikes what the source does not support.</p>
+            </li>
+            <li class="step" style="--i: 4">
+              <p class="mono step-num"><span>05</span></p>
+              <p class="serif step-name">Evaluate</p>
+              <p class="step-text">Grounding and recall@10, measured on a fixed eval set.</p>
+            </li>
+          </ol>
+        </div>
+
+        <div class="critic-panel">
+          <p class="k k-accent">The Critic path · illustration, not real output</p>
+          <div class="critic-row">
+            <p class="serif">A claim that its cited chunk supports. <span class="mono chunk">[chunk_12]</span></p>
+            <p class="mono verdict">SUPPORTED → KEPT</p>
+          </div>
+          <div class="critic-row">
+            <p class="serif"><s>A claim that its cited chunk does not support.</s> <span class="mono chunk">[chunk_07]</span></p>
+            <p class="mono verdict accent">UNSUPPORTED → STRUCK, SHOWN STRUCK</p>
+          </div>
+          <div class="critic-row">
+            <p class="serif">The same claim, rewritten from the evidence. <span class="mono chunk">[chunk_09]</span></p>
+            <p class="mono verdict">REGENERATED → CHECKED AGAIN → KEPT</p>
+          </div>
+          <p class="small cs" style="padding-top: 8px">An unsupported claim is struck, shown struck, and regenerated.<span class="cite"><button type="button" class="cite-m" data-cite="1" data-note="The output shows struck claims next to kept claims.">[1]</button></span></p>
+        </div>
+      </div>
+
+      <!-- Key decisions -->
+      <div class="stack gap-20">
+        <h3 class="k">Key decisions</h3>
+        <div class="grid" style="--gap: 32px">
+          <div class="decision cs">
+            <p class="mono decision-id">D-01</p>
+            <h4 class="serif">A hand-built agent loop</h4>
+            <p class="small">Generator, Critic and Refiner. <s>LangChain</s> <s>LlamaIndex</s> No framework.</p>
+          </div>
+          <div class="decision cs">
+            <p class="mono decision-id">D-02</p>
+            <h4 class="serif">A closed-book Generator</h4>
+            <p class="small">The Generator sees only retrieved chunks and must cite chunk IDs.</p>
+          </div>
+          <div class="decision cs">
+            <p class="mono decision-id">D-03</p>
+            <h4 class="serif">A Critic with no memory</h4>
+            <p class="small">The Critic has no memory of generation. It checks each claim against its cited evidence only.</p>
+          </div>
+          <div class="decision cs">
+            <p class="mono decision-id">D-04</p>
+            <h4 class="serif">Every run leaves a trace</h4>
+            <p class="small">Every run writes a JSONL trace, so any struck claim can be explained.<span class="cite"><button type="button" class="cite-m" data-cite="4">[4]</button></span></p>
+          </div>
+          <div class="decision cs">
+            <p class="mono decision-id">D-05</p>
+            <h4 class="serif">Free tools only</h4>
+            <p class="small">Groq, local sentence-transformers embeddings, local ChromaDB, BM25 and a cross-encoder reranker.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Results -->
+      <div class="stack gap-20">
+        <h3 class="k">Results</h3>
+        <div class="grid" style="--min: 300px">
+          <div class="metric cs">
+            <p class="k">Grounding</p>
+            <p class="metric-num">40/40</p>
+            <p class="small">claims verified against their sources (100%)<span class="cite"><button type="button" class="cite-m" data-cite="2">[2]</button></span></p>
+          </div>
+          <div class="metric cs">
+            <p class="k">Recall@10</p>
+            <p class="metric-num">20/20</p>
+            <p class="small">questions had their answer in the top 10 retrieved chunks (100%)<span class="cite"><button type="button" class="cite-m" data-cite="2">[2]</button></span></p>
+          </div>
+        </div>
+        <p class="mono caption">Measured 2026-08-21 on openai/gpt-oss-20b.</p>
+      </div>
+
+      <!-- Field note -->
+      <div class="field-note cs">
+        <p class="k k-accent">Field note · a retired model</p>
+        <p class="serif">When Groq retired the model, grounding dropped 22 points. I fixed the prompt and re-measured.<span class="cite"><button type="button" class="cite-m" data-cite="5">[5]</button></span> Every retrieval number reproduced exactly, because that half runs locally.<span class="cite"><button type="button" class="cite-m" data-cite="2">[2]</button></span></p>
+      </div>
+
+      <!-- Stack -->
+      <div class="stack gap-16">
+        <h3 class="k">Stack</h3>
+        <div class="tag-row">
+          <span class="tag">Python</span><span class="tag">Groq</span><span class="tag">ChromaDB</span><span class="tag">sentence-transformers</span><span class="tag">BM25</span><span class="tag">Gradio</span><span class="tag">Docker</span><span class="tag">GitHub Actions</span>
+        </div>
+        <div class="link-row">
+          <a class="nav lnk" href="https://huggingface.co/spaces/mohammad778/grounded-forge">Live demo · huggingface.co/spaces/mohammad778/grounded-forge</a>
+          <a class="nav lnk" href="https://github.com/mohammadmassaf/GroundedForge">Repo · github.com/mohammadmassaf/GroundedForge</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- 3. MORE PROJECTS -->
+<section id="projects" class="section" aria-labelledby="projects-title">
+  <div class="sec-grid">
+    <div class="sec-label"><p class="k k-accent">§ 03</p><p class="k">More projects</p></div>
+    <div class="sec-body">
+      <h2 class="serif h2" id="projects-title"><s>Side projects</s> More evidence</h2>
+
+      <div class="grid" style="--min: 420px">
+        <article class="pcard is-open cs" data-project="study">
+          <p class="k">Project 02 · MCP server</p>
+          <h3 class="serif h3-card">StudySystem</h3>
+          <p>An MCP server that plans a student's semester.</p>
+          <button type="button" class="btn" data-open="study" aria-expanded="true" aria-controls="detail">Open details</button>
+        </article>
+        <article class="pcard cs" data-project="meal">
+          <p class="k">Project 03 · Full-stack AI app</p>
+          <h3 class="serif h3-card">MealWise</h3>
+          <p>An AI meal planner with verified nutrition.<span class="cite"><button type="button" class="cite-m" data-cite="6">[6]</button></span></p>
+          <button type="button" class="btn" data-open="meal" aria-expanded="false" aria-controls="detail">Open details</button>
+        </article>
+      </div>
+
+      <div id="detail" class="detail" aria-live="polite">
+        <div class="detail-panel stack gap-24" data-panel="study">
+          <div class="stack gap-8">
+            <p class="k k-accent">Detail · Project 02</p>
+            <h3 class="serif detail-title">StudySystem — an MCP server that plans a student's semester</h3>
+          </div>
+          <ul class="dash detail-list">
+            <li class="cs">Tracks courses, past exams, topics, a ranked study plan and logged study hours.</li>
+            <li class="cs"><s>The server calls a model.</s> The server never calls a model. The host app (Claude) generates. The server stores, validates and schedules, through a two-tool contract.</li>
+            <li class="cs">20+ MCP tools with a uniform error shape: <span class="mono code">{code, message, field_errors, fix}</span>.</li>
+            <li class="cs">Ships with a plugin of slash commands: <span class="mono code">/study-plan, /study-day, /add-chapter, /explain-chapter</span>.</li>
+            <li class="cs">Daily database snapshots, Alembic migrations, and CI that tests both SQLite and PostgreSQL.</li>
+          </ul>
+          <div class="tag-row"><span class="tag">Python 3.13</span><span class="tag">MCP SDK</span><span class="tag">SQLAlchemy</span><span class="tag">Alembic</span><span class="tag">uv</span><span class="tag">pytest</span></div>
+          <div class="btn-row"><a class="btn" href="https://github.com/mohammadmassaf/STUDYSYSTEM">Repo</a></div>
+        </div>
+
+        <div class="detail-panel stack gap-24" data-panel="meal">
+          <div class="stack gap-8">
+            <p class="k k-accent">Detail · Project 03</p>
+            <h3 class="serif detail-title">MealWise — an AI meal planner with verified nutrition</h3>
+          </div>
+          <ul class="dash detail-list">
+            <li class="cs">Generates multi-day meal plans with recipes and ingredient lists from Gemini.<span class="cite"><button type="button" class="cite-m" data-cite="6">[6]</button></span></li>
+            <li class="cs"><s>Trusts the model's calorie counts.</s> Checks calorie counts against the USDA food database through function calling.</li>
+            <li class="cs">JWT auth, saved plans, and "regenerate one day".</li>
+          </ul>
+          <div class="tag-row"><span class="tag">FastAPI</span><span class="tag">PostgreSQL</span><span class="tag">SQLAlchemy</span><span class="tag">Gemini 2.5 Flash</span><span class="tag">React 19</span><span class="tag">TypeScript</span><span class="tag">TanStack Query</span></div>
+          <div class="btn-row">
+            <a class="btn btn-p" href="https://mealwise-iota.vercel.app">Live demo</a>
+            <a class="btn" href="https://github.com/mohammadmassaf/mealwise">Repo</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. HOW I BUILD -->
+<section id="process" class="section" aria-labelledby="process-title">
+  <div class="sec-grid">
+    <div class="sec-label"><p class="k k-accent">§ 04</p><p class="k">Process</p></div>
+    <div class="sec-body gap-40">
+      <h2 class="serif h2" id="process-title">How I build</h2>
+      <ol class="grid process">
+        <li class="cs">
+          <p class="mono step-n">01</p>
+          <h3 class="serif">Plan first</h3>
+          <p>Written tasks, each with a "Done when" line.</p>
+        </li>
+        <li class="cs">
+          <p class="mono step-n">02</p>
+          <h3 class="serif">Write the core</h3>
+          <p>I write the core logic myself. AI reviews, explains and checks.</p>
+        </li>
+        <li class="cs">
+          <p class="mono step-n">03</p>
+          <h3 class="serif">Verify</h3>
+          <p>Tests, lint, and a qa agent before every commit.</p>
+        </li>
+        <li class="cs">
+          <p class="mono step-n">04</p>
+          <h3 class="serif">Measure</h3>
+          <p>I publish numbers with the model and date that produced them.<span class="cite"><button type="button" class="cite-m" data-cite="2">[2]</button></span></p>
+        </li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- 5. SKILLS -->
+<section id="skills" class="section" aria-labelledby="skills-title">
+  <div class="sec-grid">
+    <div class="sec-label"><p class="k k-accent">§ 05</p><p class="k">Skills</p></div>
+    <div class="sec-body gap-40">
+      <h2 class="serif h2" id="skills-title">Skills, <s>rated out of 100</s> listed with proof</h2>
+      <div class="grid skills">
+        <div class="stack gap-12 cs">
+          <h3 class="k skill-head">AI and LLMs</h3>
+          <ul class="skill-list"><li>RAG</li><li>Hybrid retrieval (BM25 + vectors)</li><li>Reranking</li><li>Multi-agent loops</li><li>LLM evaluation</li><li>MCP servers</li><li>Function calling</li><li>Prompt design</li></ul>
+        </div>
+        <div class="stack gap-12 cs">
+          <h3 class="k skill-head">Backend</h3>
+          <ul class="skill-list"><li>Python</li><li>FastAPI</li><li>SQLAlchemy</li><li>Alembic</li><li>PostgreSQL</li><li>SQLite</li></ul>
+        </div>
+        <div class="stack gap-12 cs">
+          <h3 class="k skill-head">Tools</h3>
+          <ul class="skill-list"><li>Docker</li><li>GitHub Actions</li><li>pytest</li><li>uv</li><li>Git</li><li>Hugging Face Spaces</li></ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6. EDUCATION -->
+<section id="education" class="section" aria-labelledby="education-title">
+  <div class="sec-grid">
+    <div class="sec-label"><p class="k k-accent">§ 06</p><p class="k">Education</p></div>
+    <div class="sec-body">
+      <h2 class="serif h2" id="education-title">Education and learning</h2>
+      <ul class="edu">
+        <li class="cs">
+          <p class="serif">B.Sc. Computer Science, Lebanese University</p>
+          <p class="mono">expected July 2027</p>
+        </li>
+        <li class="cs">
+          <p class="serif">Harvard CS50P<span class="cite"><button type="button" class="cite-m" data-cite="7">[7]</button></span></p>
+          <p class="mono">course · certificate</p>
+        </li>
+        <li>
+          <p class="serif">Harvard CS50x</p>
+          <p class="mono">course</p>
+        </li>
+        <li class="cs">
+          <p class="serif">Stanford Machine Learning (Andrew Ng)<span class="cite"><button type="button" class="cite-m" data-cite="8">[8]</button></span></p>
+          <p class="mono">course · certificate</p>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 7. CONTACT -->
+<section id="contact" class="section section-strong contact" aria-labelledby="contact-title">
+  <div class="container contact-stack">
+    <div class="sec-grid" style="max-width: none">
+      <div class="sec-label"><p class="k k-accent">§ 07</p><p class="k">Contact</p></div>
+      <div class="sec-body">
+        <h2 class="serif contact-title" id="contact-title">Building something that has to be right? Let's talk.</h2>
+        <div class="link-row">
+          <a class="nav lnk" href="mailto:mohammadmassaf1@gmail.com">mohammadmassaf1@gmail.com</a>
+          <a class="nav lnk" href="https://www.linkedin.com/in/mohammad-assaf-1b9668349/">linkedin.com/in/mohammad-assaf-1b9668349</a>
+          <a class="nav lnk" href="https://github.com/mohammadmassaf">github.com/mohammadmassaf</a>
+        </div>
+      </div>
+    </div>
+    <footer class="site-footer">
+      <p class="mono">Every claim on this page cites a source.</p>
+      <p class="mono"><s>Trust me.</s> Check me.</p>
+    </footer>
+  </div>
+</section>
+
+</main>
+</body>
+</html>
