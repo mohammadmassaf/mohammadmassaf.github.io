@@ -13,395 +13,410 @@
 <meta property="og:description" content="I build AI that has to show its sources. RAG, agents and evaluation, with every claim cited.">
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="data:,">
-<script>
-  // Set the theme before first paint. Saved choice wins, then the system setting, then dark.
-  (function () {
-    var t = null;
-    try { t = localStorage.getItem('theme'); } catch (e) {}
-    if (t !== 'light' && t !== 'dark') {
-      t = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
-    }
-    document.documentElement.setAttribute('data-theme', t);
-  })();
-</script>
+<!-- San Francisco on Apple devices; Inter stands in elsewhere -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=Instrument+Serif:ital@0;1&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&amp;display=swap">
 <link rel="stylesheet" href="styles.css">
+<script>document.documentElement.classList.add('js');</script>
 <script src="main.js" defer></script>
 </head>
 <body>
 
-<!-- 1. TOP BAR AND HERO -->
-<header class="site-header">
-  <div class="container hero-stack">
-    <nav class="topbar" aria-label="Sections">
-      <span class="k k-ink">Evidence file · M. Assaf</span>
-      <div class="topbar-links">
-        <a class="nav" href="#flagship">Case study</a>
-        <a class="nav" href="#projects">Projects</a>
-        <a class="nav" href="#process">Process</a>
-        <a class="nav" href="#skills">Skills</a>
-        <a class="nav" href="#contact">Contact</a>
-        <button type="button" class="nav theme-switch" id="theme-switch" hidden>Light mode</button>
-      </div>
-    </nav>
+<!-- Global nav: a dark translucent layer the page scrolls under -->
+<nav class="gnav" aria-label="Sections">
+  <div class="gnav-in">
+    <a class="gnav-mark" href="#top">Mohammad Assaf</a>
+    <ul class="gnav-links">
+      <li><a href="#forge">Grounded Forge</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#process">Process</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a class="pill pill-sm" href="assets/Mohammad_Assaf_CV.pdf" download>CV</a>
+  </div>
+</nav>
 
-    <div class="hero">
-      <div class="hero-main">
-        <p class="k k-accent">AI Engineer — RAG, agents and evaluation</p>
-        <h1 class="serif hero-name">Mohammad Assaf</h1>
-        <p class="serif hero-claim cs"><s class="strike-draw">I build AI apps</s><br>I build AI that has to show its sources.</p>
-        <p class="lead hero-lead cs">I build AI systems that prove their answers,<span class="cite"><button type="button" class="cite-m" data-cite="1">[1]</button></span> and I measure whether they do.<span class="cite"><button type="button" class="cite-m" data-cite="2">[2]</button></span></p>
-        <div class="btn-row">
-          <a class="btn btn-p" href="#projects">View projects</a>
-          <a class="btn" href="https://github.com/mohammadmassaf" target="_blank" rel="noopener">GitHub</a>
-          <a class="btn" href="https://www.linkedin.com/in/mohammad-assaf-1b9668349/" target="_blank" rel="noopener">LinkedIn</a>
-          <a class="btn" href="assets/Mohammad_Assaf_CV.pdf" download>Download CV</a>
-        </div>
-      </div>
+<main id="top">
 
-      <aside class="notes" aria-label="Margin notes">
-        <div class="stack gap-4 cs">
-          <p class="k">Status</p>
-          <p>3rd-year CS student · open to AI engineering internships</p>
-        </div>
-        <div class="stack gap-4">
-          <p class="k">How to read this page</p>
-          <p>Each amber marker is a citation. Hover, tap or focus a marker to see its proof.</p>
-        </div>
-        <div class="stack gap-4">
-          <p class="k">Struck text</p>
-          <p><s>A claim I cannot prove.</s> I do not make it.</p>
-        </div>
-      </aside>
+<!-- 1. HERO: white canvas, one headline, one action, then the product -->
+<section class="hero light" aria-labelledby="hero-title">
+  <div class="wrap center">
+    <p class="eyebrow reveal">Mohammad Assaf · AI Engineer</p>
+    <h1 class="display reveal" id="hero-title">AI that shows<br>its sources.</h1>
+    <p class="subhead reveal">I build AI systems that prove their answers,<a class="fn" href="#fn-1" aria-label="Source 1" id="r-1a">1</a> and I measure whether they do.<a class="fn" href="#fn-2" aria-label="Source 2" id="r-2a">2</a></p>
+    <p class="status reveal">RAG, agents and evaluation · 3rd-year CS student · open to AI engineering internships</p>
+    <div class="actions reveal">
+      <a class="pill" href="assets/Mohammad_Assaf_CV.pdf" download>Download CV</a>
+      <a class="more" href="#forge">See the work</a>
     </div>
   </div>
-</header>
+  <figure class="hero-shot">
+    <div class="shot">
+      <div class="shot-bar" aria-hidden="true"><span class="lights"></span><span class="url">huggingface.co/spaces/mohammad778/grounded-forge</span></div>
+      <img src="assets/img/gf-hero.webp" width="2200" height="1553" alt="The Grounded Forge demo: pick a topic, and every quiz answer cites the chunk of the RFC it came from.">
+    </div>
+  </figure>
+</section>
 
-<main>
+<!-- 2. GROUNDED FORGE: black canvas, the flagship -->
+<section id="forge" class="dark tile" aria-labelledby="forge-title">
+  <div class="wrap center">
+    <h2 class="headline reveal" id="forge-title">Grounded Forge.</h2>
+    <p class="subhead reveal">Every claim cites a source. A Critic strikes <s>the rest</s>.<a class="fn" href="#fn-3" aria-label="Source 3" id="r-3a">3</a></p>
+    <div class="actions reveal">
+      <a class="pill" href="https://huggingface.co/spaces/mohammad778/grounded-forge" target="_blank" rel="noopener">Try the live demo</a>
+      <a class="more" href="https://github.com/mohammadmassaf/GroundedForge" target="_blank" rel="noopener">View the repo</a>
+    </div>
+  </div>
+  <figure class="wide-shot reveal">
+    <div class="shot">
+      <div class="shot-bar" aria-hidden="true"><span class="lights"></span><span class="url">huggingface.co/spaces/mohammad778/grounded-forge</span></div>
+      <img src="assets/img/gf-closeup.webp" width="2400" height="1511" loading="lazy" alt="Close-up of a Grounded Forge answer and the source chunk it cites, rfc768_p2_c1.">
+    </div>
+  </figure>
+</section>
 
-<!-- 2. FLAGSHIP CASE STUDY -->
-<section id="flagship" class="section section-strong" aria-labelledby="flagship-title">
-  <div class="sec-grid">
-    <div class="sec-label"><p class="k k-accent">§ 02</p><p class="k">Flagship case study</p></div>
-    <div class="sec-body gap-lg">
+<!-- 3. WHAT IT DOES: light grey canvas, two tiles -->
+<section class="alt tile" data-nav="forge" aria-labelledby="what-title">
+  <div class="wrap">
+    <h2 class="headline reveal" id="what-title">What it does.</h2>
+    <p class="lead reveal">Grounded Forge turns your own documents into cited artifacts.<a class="fn" href="#fn-1" aria-label="Source 1" id="r-1b">1</a></p>
+    <div class="duo">
+      <article class="card reveal">
+        <p class="card-kicker">Study mode</p>
+        <h3 class="card-title">Course PDFs become a cited quiz.</h3>
+      </article>
+      <article class="card reveal">
+        <p class="card-kicker">Job mode</p>
+        <h3 class="card-title">Git history and notes become cited CV bullets and interview answers.</h3>
+      </article>
+    </div>
+    <p class="note reveal"><s>Two apps.</s> Both modes share one engine.</p>
+  </div>
+</section>
 
-      <!-- Title block -->
-      <div class="stack gap-20">
-        <h2 class="serif cs-title" id="flagship-title">Grounded Forge</h2>
-        <p class="serif cs-tagline cs">Every claim cites a source; a Critic strikes <s>the rest</s>.<span class="cite"><button type="button" class="cite-m" data-cite="3">[3]</button></span></p>
-        <div class="btn-row">
-          <a class="btn btn-p" href="https://huggingface.co/spaces/mohammad778/grounded-forge" target="_blank" rel="noopener">Live demo</a>
-          <a class="btn" href="https://github.com/mohammadmassaf/GroundedForge" target="_blank" rel="noopener">Repo</a>
+<!-- 4. HOW IT WORKS: a gallery you can swipe or step through -->
+<section class="light tile" data-nav="forge" aria-labelledby="how-title">
+  <div class="wrap">
+    <h2 class="headline reveal" id="how-title">How it works.</h2>
+    <p class="lead reveal">Five steps, from your files to a checked answer.</p>
+  </div>
+  <div class="gallery" id="gallery">
+    <ol class="gallery-track" id="track" tabindex="0" aria-label="The five steps">
+      <!-- Each step is shown as a small piece of the product, rebuilt in this page's style from the demo's real data -->
+      <li class="slide">
+        <div class="stage">
+          <div class="ui">
+            <div class="ui-head"><span>Demo corpus</span><span class="ui-quiet">526 chunks</span></div>
+            <ul class="files">
+              <li><span class="doc" aria-hidden="true"></span><span class="file-name">rfc768.txt</span><span class="ui-quiet">6 KB · 11 chunks</span></li>
+              <li><span class="doc" aria-hidden="true"></span><span class="file-name">rfc791.txt</span><span class="ui-quiet">98 KB · 181 chunks</span></li>
+              <li><span class="doc" aria-hidden="true"></span><span class="file-name">rfc793.txt</span><span class="ui-quiet">178 KB · 334 chunks</span></li>
+            </ul>
+            <div class="split" aria-hidden="true"><span style="--w: 2%"></span><span style="--w: 34%"></span><span style="--w: 64%"></span></div>
+            <p class="ui-foot">UDP, IP and TCP, the three public RFCs<a class="fn" href="#fn-4" aria-label="Source 4" id="r-4a">4</a></p>
+          </div>
         </div>
+        <div class="slide-copy"><h3>Ingest.</h3><p>Your own documents: course PDFs, git history and notes.</p></div>
+      </li>
+      <li class="slide">
+        <div class="stage">
+          <div class="ui">
+            <div class="search"><span class="lens" aria-hidden="true"></span>UDP checksum and the pseudo header</div>
+            <ul class="funnel">
+              <li><span>BM25 keywords</span><b>20</b><i style="--w: 100%"></i></li>
+              <li><span>Local embeddings</span><b>20</b><i style="--w: 100%"></i></li>
+              <li><span>Fused, RRF</span><b>20</b><i style="--w: 100%"></i></li>
+              <li class="funnel-out"><span>Cross-encoder rerank</span><b>8</b><i style="--w: 40%"></i></li>
+            </ul>
+            <p class="ui-foot">The eval pipeline: wide until the last stage, then narrowed<a class="fn" href="#fn-5" aria-label="Source 5" id="r-5a">5</a></p>
+          </div>
+        </div>
+        <div class="slide-copy"><h3>Retrieve.</h3><p>BM25 plus local embeddings in ChromaDB, then a cross-encoder reranker.</p></div>
+      </li>
+      <li class="slide">
+        <div class="stage">
+          <div class="ui">
+            <p class="q"><span class="qn">Q1</span>Which fields are included in the pseudo header used for the UDP checksum?</p>
+            <p class="ui-label">Answer</p>
+            <p class="a">The pseudo header contains the source address, the destination address, the protocol, and the UDP length.<a class="fn" href="#fn-1" aria-label="Source 1" id="r-1d">1</a></p>
+            <p class="cite-chip"><b>rfc768_p2_c1</b> rfc768.txt · p.2</p>
+          </div>
+        </div>
+        <div class="slide-copy"><h3>Generate.</h3><p>The Generator sees only retrieved chunks and cites chunk IDs.</p></div>
+      </li>
+      <li class="slide">
+        <div class="stage">
+          <div class="ui">
+            <div class="claim">
+              <p>The pseudo header holds the source and destination addresses, the protocol and the UDP length.</p>
+              <span class="badge-sm">Kept</span>
+            </div>
+            <div class="claim claim-struck">
+              <p><s>Every internet module must be able to forward a datagram of 128 octets.</s></p>
+              <span class="badge-sm badge-sm-struck">Struck</span>
+              <p class="why">A planted test claim.<a class="fn" href="#fn-6" aria-label="Source 6" id="r-6a">6</a> The cited chunk, rfc791_p31_c1, says 68.</p>
+            </div>
+          </div>
+        </div>
+        <div class="slide-copy"><h3>Critic.</h3><p>Checks each claim against its cited evidence. Strikes what the source does not support.</p></div>
+      </li>
+      <li class="slide">
+        <div class="stage">
+          <div class="ui">
+            <div class="ui-head"><span>Eval run</span><span class="ui-quiet">2026-08-21</span></div>
+            <div class="meter"><div class="meter-top"><span>Grounding</span><b>40/40</b></div><i></i></div>
+            <div class="meter"><div class="meter-top"><span>Recall@10</span><b>20/20</b></div><i></i></div>
+            <p class="ui-foot">openai/gpt-oss-20b · a fixed 20-question set<a class="fn" href="#fn-2" aria-label="Source 2" id="r-2f">2</a></p>
+          </div>
+        </div>
+        <div class="slide-copy"><h3>Evaluate.</h3><p>Grounding and recall@10, measured on a fixed eval set.</p></div>
+      </li>
+    </ol>
+    <div class="gallery-ctl">
+      <div class="dots" role="group" aria-label="Choose a step">
+        <button type="button" class="dot" aria-label="Step 1, Ingest" aria-current="true"></button>
+        <button type="button" class="dot" aria-label="Step 2, Retrieve"></button>
+        <button type="button" class="dot" aria-label="Step 3, Generate"></button>
+        <button type="button" class="dot" aria-label="Step 4, Critic"></button>
+        <button type="button" class="dot" aria-label="Step 5, Evaluate"></button>
       </div>
-
-      <!-- What it does -->
-      <div class="stack gap-20">
-        <h3 class="k">What it does</h3>
-        <p class="lead cs" style="max-width: 680px">Grounded Forge turns your own documents into cited artifacts.<span class="cite"><button type="button" class="cite-m" data-cite="1" data-note="The demo runs over three public RFCs, so anyone can check its citations.">[1]</button></span></p>
-        <div class="grid">
-          <div class="mode-card">
-            <p class="k">Study mode</p>
-            <p class="serif">Course PDFs become a cited quiz.</p>
-          </div>
-          <div class="mode-card">
-            <p class="k">Job mode</p>
-            <p class="serif">Git history and notes become cited CV bullets and interview answers.</p>
-          </div>
-        </div>
-        <p class="cs" style="font-size: 16px"><s>Two apps.</s> Both modes share one engine.</p>
+      <div class="paddles">
+        <button type="button" class="paddle" data-dir="-1" aria-label="Previous step"><span aria-hidden="true">‹</span></button>
+        <button type="button" class="paddle" data-dir="1" aria-label="Next step"><span aria-hidden="true">›</span></button>
       </div>
-
-      <!-- How it works -->
-      <div class="stack gap-20">
-        <h3 class="k">How it works · five steps</h3>
-        <div class="pipe-wrap">
-          <ol class="pipe" id="pipe">
-            <li class="step" style="--i: 0">
-              <p class="mono step-num"><span>01</span><span class="step-arrow" aria-hidden="true"></span></p>
-              <p class="serif step-name">Ingest</p>
-              <p class="step-text">Your own documents: course PDFs, git history and notes.</p>
-            </li>
-            <li class="step" style="--i: 1">
-              <p class="mono step-num"><span>02</span><span class="step-arrow" aria-hidden="true"></span></p>
-              <p class="serif step-name">Retrieve</p>
-              <p class="step-text">BM25 plus local embeddings in ChromaDB, then a cross-encoder reranker.</p>
-            </li>
-            <li class="step" style="--i: 2">
-              <p class="mono step-num"><span>03</span><span class="step-arrow" aria-hidden="true"></span></p>
-              <p class="serif step-name">Generate</p>
-              <p class="step-text">The Generator sees only retrieved chunks and cites chunk IDs.</p>
-            </li>
-            <li class="step step-critic" style="--i: 3">
-              <p class="mono step-num"><span>04</span><span class="step-arrow" aria-hidden="true"></span></p>
-              <p class="serif step-name">Critic</p>
-              <p class="step-text">Checks each claim against its cited evidence. Strikes what the source does not support.</p>
-            </li>
-            <li class="step" style="--i: 4">
-              <p class="mono step-num"><span>05</span></p>
-              <p class="serif step-name">Evaluate</p>
-              <p class="step-text">Grounding and recall@10, measured on a fixed eval set.</p>
-            </li>
-          </ol>
-        </div>
-
-        <div class="critic-panel">
-          <p class="k k-accent">The Critic path · illustration, not real output</p>
-          <div class="critic-row">
-            <p class="serif">A claim that its cited chunk supports. <span class="mono chunk">[chunk_12]</span></p>
-            <p class="mono verdict">SUPPORTED → KEPT</p>
-          </div>
-          <div class="critic-row">
-            <p class="serif"><s>A claim that its cited chunk does not support.</s> <span class="mono chunk">[chunk_07]</span></p>
-            <p class="mono verdict accent">UNSUPPORTED → STRUCK, SHOWN STRUCK</p>
-          </div>
-          <div class="critic-row">
-            <p class="serif">The same claim, rewritten from the evidence. <span class="mono chunk">[chunk_09]</span></p>
-            <p class="mono verdict">REGENERATED → CHECKED AGAIN → KEPT</p>
-          </div>
-          <p class="small cs" style="padding-top: 8px">An unsupported claim is struck, shown struck, and regenerated.<span class="cite"><button type="button" class="cite-m" data-cite="1" data-note="The output shows struck claims next to kept claims.">[1]</button></span></p>
-        </div>
-      </div>
-
-      <!-- Key decisions -->
-      <div class="stack gap-20">
-        <h3 class="k">Key decisions</h3>
-        <div class="grid" style="--gap: 32px">
-          <div class="decision cs">
-            <p class="mono decision-id">D-01</p>
-            <h4 class="serif">A hand-built agent loop</h4>
-            <p class="small">Generator, Critic and Refiner. <s>LangChain</s> <s>LlamaIndex</s> No framework.</p>
-          </div>
-          <div class="decision cs">
-            <p class="mono decision-id">D-02</p>
-            <h4 class="serif">A closed-book Generator</h4>
-            <p class="small">The Generator sees only retrieved chunks and must cite chunk IDs.</p>
-          </div>
-          <div class="decision cs">
-            <p class="mono decision-id">D-03</p>
-            <h4 class="serif">A Critic with no memory</h4>
-            <p class="small">The Critic has no memory of generation. It checks each claim against its cited evidence only.</p>
-          </div>
-          <div class="decision cs">
-            <p class="mono decision-id">D-04</p>
-            <h4 class="serif">Every run leaves a trace</h4>
-            <p class="small">Every run writes a JSONL trace, so any struck claim can be explained.<span class="cite"><button type="button" class="cite-m" data-cite="4">[4]</button></span></p>
-          </div>
-          <div class="decision cs">
-            <p class="mono decision-id">D-05</p>
-            <h4 class="serif">Free tools only</h4>
-            <p class="small">Groq, local sentence-transformers embeddings, local ChromaDB, BM25 and a cross-encoder reranker.</p>
-          </div>
-        </div>
-      </div>
-
-      <!-- Results -->
-      <div class="stack gap-20">
-        <h3 class="k">Results</h3>
-        <div class="grid" style="--min: 300px">
-          <div class="metric cs">
-            <p class="k">Grounding</p>
-            <p class="metric-num">40/40</p>
-            <p class="small">claims verified against their sources (100%)<span class="cite"><button type="button" class="cite-m" data-cite="2">[2]</button></span></p>
-          </div>
-          <div class="metric cs">
-            <p class="k">Recall@10</p>
-            <p class="metric-num">20/20</p>
-            <p class="small">questions had their answer in the top 10 retrieved chunks (100%)<span class="cite"><button type="button" class="cite-m" data-cite="2">[2]</button></span></p>
-          </div>
-        </div>
-        <p class="mono caption">Measured 2026-08-21 on openai/gpt-oss-20b.</p>
-      </div>
-
-      <!-- Field note -->
-      <div class="field-note cs">
-        <p class="k k-accent">Field note · a retired model</p>
-        <p class="serif">When Groq retired the model, grounding dropped 22 points. I fixed the prompt and re-measured.<span class="cite"><button type="button" class="cite-m" data-cite="5">[5]</button></span> Every retrieval number reproduced exactly, because that half runs locally.<span class="cite"><button type="button" class="cite-m" data-cite="2">[2]</button></span></p>
-      </div>
-
-      <!-- Stack -->
-      <div class="stack gap-16">
-        <h3 class="k">Stack</h3>
-        <div class="tag-row">
-          <span class="tag">Python</span><span class="tag">Groq</span><span class="tag">ChromaDB</span><span class="tag">sentence-transformers</span><span class="tag">BM25</span><span class="tag">Gradio</span><span class="tag">Docker</span><span class="tag">GitHub Actions</span>
-        </div>
-        <div class="link-row">
-          <a class="nav lnk" href="https://huggingface.co/spaces/mohammad778/grounded-forge" target="_blank" rel="noopener">Live demo · huggingface.co/spaces/mohammad778/grounded-forge</a>
-          <a class="nav lnk" href="https://github.com/mohammadmassaf/GroundedForge" target="_blank" rel="noopener">Repo · github.com/mohammadmassaf/GroundedForge</a>
-        </div>
-      </div>
-
     </div>
   </div>
 </section>
 
-<!-- 3. MORE PROJECTS -->
-<section id="projects" class="section" aria-labelledby="projects-title">
-  <div class="sec-grid">
-    <div class="sec-label"><p class="k k-accent">§ 03</p><p class="k">More projects</p></div>
-    <div class="sec-body">
-      <h2 class="serif h2" id="projects-title"><s>Side projects</s> More evidence</h2>
+<!-- 5. THE CRITIC PATH: black canvas -->
+<section class="dark tile" data-nav="forge" aria-labelledby="critic-title">
+  <div class="wrap">
+    <h2 class="headline reveal" id="critic-title">The Critic path.</h2>
+    <p class="lead reveal">An unsupported claim is struck, shown struck, and regenerated.<a class="fn" href="#fn-1" aria-label="Source 1" id="r-1c">1</a> <span class="quiet">Illustration, not real output.</span></p>
+    <ul class="verdicts">
+      <li class="verdict-row reveal"><p>A claim that its cited chunk supports. <span class="chunk">chunk_12</span></p><span class="badge">Kept</span></li>
+      <li class="verdict-row reveal"><p><s>A claim that its cited chunk does not support.</s> <span class="chunk">chunk_07</span></p><span class="badge badge-struck">Struck</span></li>
+      <li class="verdict-row reveal"><p>The same claim, rewritten from the evidence. <span class="chunk">chunk_09</span></p><span class="badge">Checked again, kept</span></li>
+    </ul>
+  </div>
+</section>
 
-      <div class="grid" style="--min: 420px">
-        <article class="pcard is-open cs" data-project="study">
-          <p class="k">Project 02 · MCP server</p>
-          <h3 class="serif h3-card">StudySystem</h3>
+<!-- 6. KEY DECISIONS: a bento grid on light grey -->
+<section class="alt tile" data-nav="forge" aria-labelledby="dec-title">
+  <div class="wrap">
+    <h2 class="headline reveal" id="dec-title">Key decisions.</h2>
+    <div class="bento">
+      <article class="card card-big reveal">
+        <h3 class="card-title">A hand-built agent loop.</h3>
+        <p>Generator, Critic and Refiner. <s>LangChain</s> <s>LlamaIndex</s> No framework.</p>
+      </article>
+      <article class="card reveal">
+        <h3 class="card-title">A closed-book Generator.</h3>
+        <p>It sees only retrieved chunks and must cite chunk IDs.</p>
+      </article>
+      <article class="card reveal">
+        <h3 class="card-title">A Critic with no memory.</h3>
+        <p>It has no memory of generation. It checks each claim against its cited evidence only.</p>
+      </article>
+      <article class="card reveal">
+        <h3 class="card-title">Every run leaves a trace.</h3>
+        <p>Every run writes a JSONL trace, so any struck claim can be explained.<a class="fn" href="#fn-7" aria-label="Source 7" id="r-7a">7</a></p>
+      </article>
+      <article class="card reveal">
+        <h3 class="card-title">Free tools only.</h3>
+        <p>Groq, local sentence-transformers embeddings, local ChromaDB, BM25 and a cross-encoder reranker.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 7. RESULTS: big numbers on white -->
+<section class="light tile" data-nav="forge" aria-labelledby="res-title">
+  <div class="wrap">
+    <h2 class="headline reveal" id="res-title">Results.</h2>
+    <div class="stats">
+      <div class="stat reveal">
+        <p class="stat-num">40/40</p>
+        <p class="stat-say">claims verified against their sources. Grounding, 100%.<a class="fn" href="#fn-2" aria-label="Source 2" id="r-2b">2</a></p>
+      </div>
+      <div class="stat reveal">
+        <p class="stat-num">20/20</p>
+        <p class="stat-say">questions had their answer in the top 10 retrieved chunks. Recall@10, 100%.<a class="fn" href="#fn-2" aria-label="Source 2" id="r-2c">2</a></p>
+      </div>
+    </div>
+    <p class="quiet reveal">Measured 2026-08-21 on openai/gpt-oss-20b.</p>
+    <blockquote class="quote reveal">
+      <p>When Groq retired the model, grounding dropped 22 points. I fixed the prompt and re-measured.<a class="fn" href="#fn-8" aria-label="Source 8" id="r-8a">8</a> Every retrieval number reproduced exactly, because that half runs locally.<a class="fn" href="#fn-2" aria-label="Source 2" id="r-2d">2</a></p>
+      <footer>Field note · a retired model</footer>
+    </blockquote>
+    <h3 class="chips-head reveal">Stack</h3>
+    <ul class="chips reveal" aria-label="Stack">
+      <li>Python</li><li>Groq</li><li>ChromaDB</li><li>sentence-transformers</li><li>BM25</li><li>Gradio</li><li>Docker</li><li>GitHub Actions</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 8. MORE PROJECTS: two tiles; "Learn more" opens a sheet -->
+<section id="projects" class="alt tile" aria-labelledby="proj-title">
+  <div class="wrap">
+    <h2 class="headline reveal" id="proj-title"><s>Side projects.</s> More evidence.</h2>
+    <div class="duo duo-tall">
+      <article class="ptile reveal">
+        <div class="ptile-copy">
+          <p class="card-kicker">MCP server</p>
+          <h3 class="ptile-title">StudySystem</h3>
           <p>An MCP server that plans a student's semester.</p>
-          <button type="button" class="btn" data-open="study" aria-expanded="true" aria-controls="detail">Open details</button>
-        </article>
-        <article class="pcard cs" data-project="meal">
-          <p class="k">Project 03 · Full-stack AI app</p>
-          <h3 class="serif h3-card">MealWise</h3>
-          <p>An AI meal planner with verified nutrition.<span class="cite"><button type="button" class="cite-m" data-cite="6">[6]</button></span></p>
-          <button type="button" class="btn" data-open="meal" aria-expanded="false" aria-controls="detail">Open details</button>
-        </article>
-      </div>
-
-      <div id="detail" class="detail" aria-live="polite">
-        <div class="detail-panel stack gap-24" data-panel="study">
-          <div class="stack gap-8">
-            <p class="k k-accent">Detail · Project 02</p>
-            <h3 class="serif detail-title">StudySystem — an MCP server that plans a student's semester</h3>
-          </div>
-          <ul class="dash detail-list">
-            <li class="cs">Tracks courses, past exams, topics, a ranked study plan and logged study hours.</li>
-            <li class="cs"><s>The server calls a model.</s> The server never calls a model. The host app (Claude) generates. The server stores, validates and schedules, through a two-tool contract.</li>
-            <li class="cs">20+ MCP tools with a uniform error shape: <span class="mono code">{code, message, field_errors, fix}</span>.</li>
-            <li class="cs">Ships with a plugin of slash commands: <span class="mono code">/study-plan, /study-day, /add-chapter, /explain-chapter</span>.</li>
-            <li class="cs">Daily database snapshots, Alembic migrations, and CI that tests both SQLite and PostgreSQL.</li>
-          </ul>
-          <div class="tag-row"><span class="tag">Python 3.13</span><span class="tag">MCP SDK</span><span class="tag">SQLAlchemy</span><span class="tag">Alembic</span><span class="tag">uv</span><span class="tag">pytest</span></div>
-          <div class="btn-row"><a class="btn" href="https://github.com/mohammadmassaf/STUDYSYSTEM" target="_blank" rel="noopener">Repo</a></div>
+          <button type="button" class="more" data-sheet="sheet-study" aria-haspopup="dialog" aria-label="Learn more about StudySystem">Learn more</button>
         </div>
-
-        <div class="detail-panel stack gap-24" data-panel="meal">
-          <div class="stack gap-8">
-            <p class="k k-accent">Detail · Project 03</p>
-            <h3 class="serif detail-title">MealWise — an AI meal planner with verified nutrition</h3>
-          </div>
-          <ul class="dash detail-list">
-            <li class="cs">Generates multi-day meal plans with recipes and ingredient lists from Gemini.<span class="cite"><button type="button" class="cite-m" data-cite="6">[6]</button></span></li>
-            <li class="cs"><s>Trusts the model's calorie counts.</s> Checks calorie counts against the USDA food database through function calling.</li>
-            <li class="cs">JWT auth, saved plans, and "regenerate one day".</li>
-          </ul>
-          <div class="tag-row"><span class="tag">FastAPI</span><span class="tag">PostgreSQL</span><span class="tag">SQLAlchemy</span><span class="tag">Gemini 2.5 Flash</span><span class="tag">React 19</span><span class="tag">TypeScript</span><span class="tag">TanStack Query</span></div>
-          <div class="btn-row">
-            <a class="btn btn-p" href="https://mealwise-iota.vercel.app" target="_blank" rel="noopener">Live demo</a>
-            <a class="btn" href="https://github.com/mohammadmassaf/mealwise" target="_blank" rel="noopener">Repo</a>
-          </div>
+        <div class="shot shot-bleed">
+          <div class="shot-bar" aria-hidden="true"><span class="lights"></span><span class="url">StudySystem dashboard · Today</span></div>
+          <img src="assets/img/study-today.webp" width="1200" height="749" loading="lazy" alt="The StudySystem dashboard: today's agenda of ranked study tasks, each with Start session and Mark done.">
         </div>
-      </div>
+      </article>
+      <article class="ptile reveal">
+        <div class="ptile-copy">
+          <p class="card-kicker">Full-stack AI app</p>
+          <h3 class="ptile-title">MealWise</h3>
+          <p>An AI meal planner with verified nutrition.<a class="fn" href="#fn-9" aria-label="Source 9" id="r-9a">9</a></p>
+          <button type="button" class="more" data-sheet="sheet-meal" aria-haspopup="dialog" aria-label="Learn more about MealWise">Learn more</button>
+        </div>
+        <div class="shot shot-bleed">
+          <div class="shot-bar" aria-hidden="true"><span class="lights"></span><span class="url">mealwise-iota.vercel.app</span></div>
+          <img src="assets/img/mw-tile.webp" width="1200" height="749" loading="lazy" alt="The MealWise landing page: eat well every day, without the effort.">
+        </div>
+      </article>
     </div>
   </div>
 </section>
 
-<!-- 4. HOW I BUILD -->
-<section id="process" class="section" aria-labelledby="process-title">
-  <div class="sec-grid">
-    <div class="sec-label"><p class="k k-accent">§ 04</p><p class="k">Process</p></div>
-    <div class="sec-body gap-40">
-      <h2 class="serif h2" id="process-title">How I build</h2>
-      <ol class="grid process">
-        <li class="cs">
-          <p class="mono step-n">01</p>
-          <h3 class="serif">Plan first</h3>
-          <p>Written tasks, each with a "Done when" line.</p>
-        </li>
-        <li class="cs">
-          <p class="mono step-n">02</p>
-          <h3 class="serif">Write the core</h3>
-          <p>I write the core logic myself. AI reviews, explains and checks.</p>
-        </li>
-        <li class="cs">
-          <p class="mono step-n">03</p>
-          <h3 class="serif">Verify</h3>
-          <p>Tests, lint, and a qa agent before every commit.</p>
-        </li>
-        <li class="cs">
-          <p class="mono step-n">04</p>
-          <h3 class="serif">Measure</h3>
-          <p>I publish numbers with the model and date that produced them.<span class="cite"><button type="button" class="cite-m" data-cite="2">[2]</button></span></p>
-        </li>
-      </ol>
-    </div>
+<!-- 9. HOW I BUILD -->
+<section id="process" class="light tile" aria-labelledby="process-title">
+  <div class="wrap">
+    <h2 class="headline reveal" id="process-title">How I build.</h2>
+    <ol class="steps">
+      <li class="reveal"><h3>Plan first.</h3><p>Written tasks, each with a "Done when" line.</p></li>
+      <li class="reveal"><h3>Write the core.</h3><p>I write the core logic myself. AI reviews, explains and checks.</p></li>
+      <li class="reveal"><h3>Verify.</h3><p>Tests, lint, and a qa agent before every commit.</p></li>
+      <li class="reveal"><h3>Measure.</h3><p>I publish numbers with the model and date that produced them.<a class="fn" href="#fn-2" aria-label="Source 2" id="r-2e">2</a></p></li>
+    </ol>
   </div>
 </section>
 
-<!-- 5. SKILLS -->
-<section id="skills" class="section" aria-labelledby="skills-title">
-  <div class="sec-grid">
-    <div class="sec-label"><p class="k k-accent">§ 05</p><p class="k">Skills</p></div>
-    <div class="sec-body gap-40">
-      <h2 class="serif h2" id="skills-title">Skills, <s>rated out of 100</s> listed with proof</h2>
-      <div class="grid skills">
-        <div class="stack gap-12 cs">
-          <h3 class="k skill-head">AI and LLMs</h3>
-          <ul class="skill-list"><li>RAG</li><li>Hybrid retrieval (BM25 + vectors)</li><li>Reranking</li><li>Multi-agent loops</li><li>LLM evaluation</li><li>MCP servers</li><li>Function calling</li><li>Prompt design</li></ul>
-        </div>
-        <div class="stack gap-12 cs">
-          <h3 class="k skill-head">Backend</h3>
-          <ul class="skill-list"><li>Python</li><li>FastAPI</li><li>SQLAlchemy</li><li>Alembic</li><li>PostgreSQL</li><li>SQLite</li></ul>
-        </div>
-        <div class="stack gap-12 cs">
-          <h3 class="k skill-head">Tools</h3>
-          <ul class="skill-list"><li>Docker</li><li>GitHub Actions</li><li>pytest</li><li>uv</li><li>Git</li><li>Hugging Face Spaces</li></ul>
-        </div>
-      </div>
+<!-- 10. SKILLS AND EDUCATION -->
+<section id="skills" class="alt tile" aria-labelledby="skills-title">
+  <div class="wrap">
+    <h2 class="headline reveal" id="skills-title">Skills, <s>rated out of 100</s> listed with proof.</h2>
+    <div class="cols3">
+      <div class="reveal"><h3 class="col-head">AI and LLMs</h3><ul><li>RAG</li><li>Hybrid retrieval (BM25 + vectors)</li><li>Reranking</li><li>Multi-agent loops</li><li>LLM evaluation</li><li>MCP servers</li><li>Function calling</li><li>Prompt design</li></ul></div>
+      <div class="reveal"><h3 class="col-head">Backend</h3><ul><li>Python</li><li>FastAPI</li><li>SQLAlchemy</li><li>Alembic</li><li>PostgreSQL</li><li>SQLite</li></ul></div>
+      <div class="reveal"><h3 class="col-head">Tools</h3><ul><li>Docker</li><li>GitHub Actions</li><li>pytest</li><li>uv</li><li>Git</li><li>Hugging Face Spaces</li></ul></div>
     </div>
+
+    <h2 class="headline headline-2 reveal" id="edu-title">Education and learning.</h2>
+    <ul class="rows" aria-labelledby="edu-title">
+      <li class="reveal"><span>B.Sc. Computer Science, Lebanese University</span><span class="quiet">expected July 2027</span></li>
+      <li class="reveal"><span>Harvard CS50P<a class="fn" href="#fn-10" aria-label="Source 10" id="r-10a">10</a></span><span class="quiet">course · certificate</span></li>
+      <li class="reveal"><span>Harvard CS50x</span><span class="quiet">course</span></li>
+      <li class="reveal"><span>Stanford Machine Learning (Andrew Ng)<a class="fn" href="#fn-11" aria-label="Source 11" id="r-11a">11</a></span><span class="quiet">course · certificate</span></li>
+    </ul>
   </div>
 </section>
 
-<!-- 6. EDUCATION -->
-<section id="education" class="section" aria-labelledby="education-title">
-  <div class="sec-grid">
-    <div class="sec-label"><p class="k k-accent">§ 06</p><p class="k">Education</p></div>
-    <div class="sec-body">
-      <h2 class="serif h2" id="education-title">Education and learning</h2>
-      <ul class="edu">
-        <li class="cs">
-          <p class="serif">B.Sc. Computer Science, Lebanese University</p>
-          <p class="mono">expected July 2027</p>
-        </li>
-        <li class="cs">
-          <p class="serif">Harvard CS50P<span class="cite"><button type="button" class="cite-m" data-cite="7">[7]</button></span></p>
-          <p class="mono">course · certificate</p>
-        </li>
-        <li>
-          <p class="serif">Harvard CS50x</p>
-          <p class="mono">course</p>
-        </li>
-        <li class="cs">
-          <p class="serif">Stanford Machine Learning (Andrew Ng)<span class="cite"><button type="button" class="cite-m" data-cite="8">[8]</button></span></p>
-          <p class="mono">course · certificate</p>
-        </li>
-      </ul>
+<!-- 11. CONTACT: black canvas, one action -->
+<section id="contact" class="dark tile contact" aria-labelledby="contact-title">
+  <div class="wrap center">
+    <h2 class="display reveal" id="contact-title">Building something<br>that has to be right?</h2>
+    <p class="subhead reveal">Let's talk.</p>
+    <div class="actions reveal">
+      <a class="pill" href="mailto:mohammadmassaf1@gmail.com">Email me</a>
+      <a class="more" href="https://www.linkedin.com/in/mohammad-assaf-1b9668349/" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="more" href="https://github.com/mohammadmassaf" target="_blank" rel="noopener">GitHub</a>
     </div>
-  </div>
-</section>
-
-<!-- 7. CONTACT -->
-<section id="contact" class="section section-strong contact" aria-labelledby="contact-title">
-  <div class="container contact-stack">
-    <div class="sec-grid" style="max-width: none">
-      <div class="sec-label"><p class="k k-accent">§ 07</p><p class="k">Contact</p></div>
-      <div class="sec-body">
-        <h2 class="serif contact-title" id="contact-title">Building something that has to be right? Let's talk.</h2>
-        <div class="link-row">
-          <a class="nav lnk" href="mailto:mohammadmassaf1@gmail.com">mohammadmassaf1@gmail.com</a>
-          <a class="nav lnk" href="https://www.linkedin.com/in/mohammad-assaf-1b9668349/" target="_blank" rel="noopener">linkedin.com/in/mohammad-assaf-1b9668349</a>
-          <a class="nav lnk" href="https://github.com/mohammadmassaf" target="_blank" rel="noopener">github.com/mohammadmassaf</a>
-        </div>
-      </div>
-    </div>
-    <footer class="site-footer">
-      <p class="mono">Every claim on this page cites a source.</p>
-      <p class="mono"><s>Trust me.</s> Check me.</p>
-    </footer>
   </div>
 </section>
 
 </main>
+
+<!-- Footer: Apple-style footnotes carry every source -->
+<footer class="foot">
+  <div class="wrap">
+    <ol class="footnotes">
+      <li id="fn-1">Live demo: <a href="https://huggingface.co/spaces/mohammad778/grounded-forge" target="_blank" rel="noopener">Grounded Forge on Hugging Face Spaces</a>. The demo runs over three public RFCs, so anyone can check its citations, and its output shows struck claims next to kept claims. <a class="back" href="#r-1a" aria-label="Back to the first mention">↩</a></li>
+      <li id="fn-2">Eval result: <a href="https://github.com/mohammadmassaf/GroundedForge/blob/main/eval/notes.md" target="_blank" rel="noopener">run of 2026-08-21 on openai/gpt-oss-20b</a>. Grounding 40/40. Recall@10 on a fixed 20-question set. <a class="back" href="#r-2a" aria-label="Back to the first mention">↩</a></li>
+      <li id="fn-3">Repo: <a href="https://github.com/mohammadmassaf/GroundedForge" target="_blank" rel="noopener">mohammadmassaf/GroundedForge</a>. The code behind every claim in this section. <a class="back" href="#r-3a" aria-label="Back to the mention">↩</a></li>
+      <li id="fn-4">Chunk index: <a href="https://github.com/mohammadmassaf/GroundedForge/blob/main/chunks/demo.json" target="_blank" rel="noopener">chunks/demo.json</a>, 526 chunks from the three RFCs in <a href="https://github.com/mohammadmassaf/GroundedForge/tree/main/demo_corpus" target="_blank" rel="noopener">demo_corpus/</a>: 11 from rfc768.txt, 181 from rfc791.txt and 334 from rfc793.txt. <a class="back" href="#r-4a" aria-label="Back to the mention">↩</a></li>
+      <li id="fn-5">Retrieval settings: <a href="https://github.com/mohammadmassaf/GroundedForge/blob/main/retrieve/hybrid.py" target="_blank" rel="noopener">retrieve/hybrid.py</a> fetches 20 candidates from each retriever and keeps 20 through the merge; in rerank mode, <a href="https://github.com/mohammadmassaf/GroundedForge/blob/main/eval/run_eval.py" target="_blank" rel="noopener">eval/run_eval.py</a> reranks them with a cross-encoder and keeps the top 8. <a class="back" href="#r-5a" aria-label="Back to the mention">↩</a></li>
+      <li id="fn-6">Planted claims: <a href="https://github.com/mohammadmassaf/GroundedForge/blob/main/samples/cached_traps.json" target="_blank" rel="noopener">samples/cached_traps.json</a>. Claim dt1 is written to be wrong, to test that the Critic strikes it. <a class="back" href="#r-6a" aria-label="Back to the mention">↩</a></li>
+      <li id="fn-7">Trace: <a href="https://github.com/mohammadmassaf/GroundedForge/blob/main/samples/sample_run_trace.jsonl" target="_blank" rel="noopener">a sample JSONL trace</a>, one line for each step of a run. <a class="back" href="#r-7a" aria-label="Back to the mention">↩</a></li>
+      <li id="fn-8">Commit: <a href="https://github.com/mohammadmassaf/GroundedForge/commit/353fbc700fce756ece20009cb3cfc49af662e43c" target="_blank" rel="noopener">the prompt fix, 353fbc7</a>. Quiz rules 4 and 5 took grounding from 70.0% to 100% on the new model. <a class="back" href="#r-8a" aria-label="Back to the mention">↩</a></li>
+      <li id="fn-9">Live demo: <a href="https://mealwise-iota.vercel.app" target="_blank" rel="noopener">MealWise</a>. Generate a plan and regenerate one day. <a class="back" href="#r-9a" aria-label="Back to the mention">↩</a></li>
+      <li id="fn-10">Certificate: <a href="https://certificates.cs50.io/7cf6eb33-2f88-4968-95e2-4ca48479d4da.pdf?size=letter" target="_blank" rel="noopener">CS50P: Introduction to Programming with Python</a>, Harvard University, 2025. <a class="back" href="#r-10a" aria-label="Back to the mention">↩</a></li>
+      <li id="fn-11">Certificate: <a href="https://www.coursera.org/account/accomplishments/specialization/DOCF8DN3TE54" target="_blank" rel="noopener">Machine Learning Specialization</a>, Stanford University and DeepLearning.AI, Coursera, 2026. <a class="back" href="#r-11a" aria-label="Back to the mention">↩</a></li>
+    </ol>
+    <div class="foot-bar">
+      <p>Every claim on this page cites a source. <s>Trust me.</s> Check me.</p>
+      <p>Small blue numbers link to each claim's source. <s>A claim I cannot prove.</s> I do not make it.</p>
+      <p><a href="mailto:mohammadmassaf1@gmail.com">mohammadmassaf1@gmail.com</a></p>
+    </div>
+  </div>
+</footer>
+
+<!-- Project sheets: rise from the bottom, drag down to dismiss -->
+<dialog class="sheet-host" id="sheet-study" aria-labelledby="sheet-study-title">
+  <div class="scrim" data-close></div>
+  <div class="sheet">
+    <div class="grabber" aria-hidden="true"></div>
+    <button type="button" class="sheet-x" data-close aria-label="Close">×</button>
+    <div class="sheet-body">
+      <p class="card-kicker">MCP server</p>
+      <h2 class="sheet-title" id="sheet-study-title">StudySystem</h2>
+      <p class="lead">An MCP server that plans a student's semester.</p>
+      <div class="shot">
+        <div class="shot-bar" aria-hidden="true"><span class="lights"></span><span class="url">StudySystem dashboard · Plan</span></div>
+        <img src="assets/img/study-plan.webp" width="1600" height="1000" loading="lazy" alt="The StudySystem Plan page: every course's ranked tasks, with the setup work each one still needs.">
+      </div>
+      <ul class="ticks">
+        <li>Tracks courses, past exams, topics, a ranked study plan and logged study hours.</li>
+        <li><s>The server calls a model.</s> The server never calls a model. The host app (Claude) generates. The server stores, validates and schedules, through a two-tool contract.</li>
+        <li>20+ MCP tools with a uniform error shape: <code>{code, message, field_errors, fix}</code>.</li>
+        <li>Ships with a plugin of slash commands: <code>/study-plan, /study-day, /add-chapter, /explain-chapter</code>.</li>
+        <li>Daily database snapshots, Alembic migrations, and CI that tests both SQLite and PostgreSQL.</li>
+      </ul>
+      <ul class="chips" aria-label="Stack"><li>Python 3.13</li><li>MCP SDK</li><li>SQLAlchemy</li><li>Alembic</li><li>uv</li><li>pytest</li></ul>
+      <div class="actions"><a class="pill" href="https://github.com/mohammadmassaf/STUDYSYSTEM" target="_blank" rel="noopener">View the repo</a></div>
+    </div>
+  </div>
+</dialog>
+
+<dialog class="sheet-host" id="sheet-meal" aria-labelledby="sheet-meal-title">
+  <div class="scrim" data-close></div>
+  <div class="sheet">
+    <div class="grabber" aria-hidden="true"></div>
+    <button type="button" class="sheet-x" data-close aria-label="Close">×</button>
+    <div class="sheet-body">
+      <p class="card-kicker">Full-stack AI app</p>
+      <h2 class="sheet-title" id="sheet-meal-title">MealWise</h2>
+      <p class="lead">An AI meal planner with verified nutrition.</p>
+      <div class="shot">
+        <div class="shot-bar" aria-hidden="true"><span class="lights"></span><span class="url">mealwise-iota.vercel.app</span></div>
+        <img src="assets/img/mw-features.webp" width="1600" height="474" loading="lazy" alt="MealWise's features: AI-generated plans and real nutrition data.">
+      </div>
+      <ul class="ticks">
+        <li>Generates multi-day meal plans with recipes and ingredient lists from Gemini.<a class="fn" href="#fn-9" aria-label="Source 9">9</a></li>
+        <li><s>Trusts the model's calorie counts.</s> Checks calorie counts against the USDA food database through function calling.</li>
+        <li>JWT auth, saved plans, and "regenerate one day".</li>
+      </ul>
+      <ul class="chips" aria-label="Stack"><li>FastAPI</li><li>PostgreSQL</li><li>SQLAlchemy</li><li>Gemini 2.5 Flash</li><li>React 19</li><li>TypeScript</li><li>TanStack Query</li></ul>
+      <div class="actions">
+        <a class="pill" href="https://mealwise-iota.vercel.app" target="_blank" rel="noopener">Try the live demo</a>
+        <a class="more" href="https://github.com/mohammadmassaf/mealwise" target="_blank" rel="noopener">View the repo</a>
+      </div>
+    </div>
+  </div>
+</dialog>
+
 </body>
 </html>

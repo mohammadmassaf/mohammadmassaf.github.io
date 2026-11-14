@@ -1,195 +1,357 @@
-/* Portfolio behaviour: theme switch, citation cards, project details, pipeline reveal. */
+/* Portfolio behaviour: entrances, nav state, the steps gallery, and project sheets
+   that follow the finger (springs, velocity hand-off, momentum projection, rubber-banding). */
 (function () {
   'use strict';
 
-  var root = document.documentElement;
-  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* ---------- Theme ---------- */
-  function initTheme() {
-    var btn = document.getElementById('theme-switch');
-    if (!btn) return;
+  /* ---------- A spring in Apple's terms: damping ratio and response ----------
+     Starts from the current value and velocity, so it can be interrupted at any frame. */
+  function spring(opts) {
+    var to = opts.to, x = opts.from, v = opts.velocity || 0;
+    var response = opts.response || 0.38, damping = opts.damping == null ? 1 : opts.damping;
+    var k = Math.pow((2 * Math.PI) / response, 2);    // stiffness, mass 1
+    var c = (4 * Math.PI * damping) / response;        // damping coefficient
+    var last = performance.now(), raf = 0, done = false;
 
-    function label() {
-      btn.textContent = root.getAttribute('data-theme') === 'light' ? 'Dark mode' : 'Light mode';
+    function step(now) {
+      var dt = Math.min(0.032, (now - last) / 1000); last = now;
+      for (var i = 0; i < 4; i++) { var h = dt / 4; var a = -k * (x - to) - c * v; v += a * h; x += v * h; }
+      if (Math.abs(x - to) < 0.5 && Math.abs(v) < 20) { x = to; v = 0; done = true; }
+      opts.onUpdate(x);
+      if (done) { if (opts.onDone) opts.onDone(); return; }
+      raf = requestAnimationFrame(step);
+    }
+    raf = requestAnimationFrame(step);
+    return { stop: function () { cancelAnimationFrame(raf); return { x: x, v: v }; } };
+  }
+
+  // Where a flick would come to rest (Apple's projection, exponential decay)
+  function project(velocity, rate) {
+    rate = rate || 0.99;
+    return ((velocity / 1000) * rate) / (1 - rate);
+  }
+
+  // Past a boundary the sheet follows less and less: real things slow before they stop
+  function rubberband(overshoot, dimension) {
+    var c = 0.55;
+    return (overshoot * dimension * c) / (dimension + c * Math.abs(overshoot));
+  }
+
+  /* ---------- Entrances ---------- */
+  function initReveal() {
+    var els = document.querySelectorAll('.reveal');
+    if (!('IntersectionObserver' in window)) return;
+    // Content is hidden for its entrance only once this script runs, so a failed script hides nothing
+    document.documentElement.classList.add('reveal-on');
+    var io = new IntersectionObserver(function (entries) {
+      var shown = entries.filter(function (e) { return e.isIntersecting; });
+      shown.forEach(function (e, i) {
+        var el = e.target;
+        el.style.transitionDelay = reduce ? '0ms' : Math.min(i, 4) * 70 + 'ms';
+        el.classList.add('in');
+        io.unobserve(el);
+        // Once settled, hand the element back to its own transitions, so press feedback stays instant
+        el.addEventListener('transitionend', function done(ev) {
+          if (ev.target !== el || ev.propertyName !== 'opacity') return;
+          el.removeEventListener('transitionend', done);
+          el.classList.remove('reveal', 'in');
+          el.style.transitionDelay = '';
+        });
+      });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.1 });
+    els.forEach(function (e) { io.observe(e); });
+  }
+
+  /* ---------- Nav: where am I ---------- */
+  function initNav() {
+    if (!('IntersectionObserver' in window)) return;
+    var links = {};
+    document.querySelectorAll('.gnav-links a').forEach(function (a) { links[a.getAttribute('href').slice(1)] = a; });
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        Object.keys(links).forEach(function (k) { links[k].removeAttribute('aria-current'); });
+        // Sections inside the case study carry data-nav="forge", so its link stays lit through all of them
+        var a = links[e.target.dataset.nav || e.target.id];
+        if (a) a.setAttribute('aria-current', 'location');
+      });
+    }, { rootMargin: '-45% 0px -54% 0px' });
+    document.querySelectorAll('main > section').forEach(function (s) { io.observe(s); });
+
+    // The bar's material follows what is under it: dark over black sections, light elsewhere
+    var nav = document.querySelector('.gnav');
+    var under = new Set();
+    var io2 = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) under.add(e.target); else under.delete(e.target); });
+      nav.classList.toggle('on-dark', under.size > 0);
+    }, { rootMargin: '0px 0px -95% 0px' });
+    document.querySelectorAll('main > section.dark').forEach(function (s) { io2.observe(s); });
+  }
+
+  /* ---------- Gallery: native momentum scroll, dots and paddles that track it ---------- */
+  function initGallery() {
+    var track = document.getElementById('track');
+    if (!track) return;
+    var slides = track.querySelectorAll('.slide');
+    var dots = document.querySelectorAll('.dot');
+    var prev = document.querySelector('.paddle[data-dir="-1"]');
+    var next = document.querySelector('.paddle[data-dir="1"]');
+
+    // A spacer after the last slide (CSS) lets every slide rest at the left edge, so each dot has its own stop
+    function maxScroll() { return Math.max(0, track.scrollWidth - track.clientWidth); }
+    function stepWidth() { return slides.length > 1 ? slides[1].offsetLeft - slides[0].offsetLeft : track.clientWidth; }
+    function index() { return Math.max(0, Math.min(slides.length - 1, Math.round(track.scrollLeft / stepWidth()))); }
+    function go(i) {
+      i = Math.max(0, Math.min(slides.length - 1, i));
+      track.scrollTo({ left: i * stepWidth(), behavior: reduce ? 'auto' : 'smooth' });
+    }
+    function sync() {
+      var i = index(), max = maxScroll() - 2;
+      dots.forEach(function (d, n) { d.setAttribute('aria-current', String(n === i)); });
+      prev.disabled = track.scrollLeft <= 2;
+      next.disabled = track.scrollLeft >= max;
     }
 
-    btn.hidden = false;
-    label();
-    btn.addEventListener('click', function () {
-      var next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
-      root.setAttribute('data-theme', next);
-      try { localStorage.setItem('theme', next); } catch (e) { /* storage blocked: the switch still works */ }
-      label();
+    prev.addEventListener('click', function () { go(index() - 1); });
+    next.addEventListener('click', function () { go(index() + 1); });
+    dots.forEach(function (d, n) { d.addEventListener('click', function () { go(n); }); });
+    track.addEventListener('scroll', function () { requestAnimationFrame(sync); }, { passive: true });
+    track.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight') { e.preventDefault(); go(index() + 1); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); go(index() - 1); }
     });
+    window.addEventListener('resize', sync);
+    sync();
   }
 
-  /* ---------- Citation cards ---------- */
-  function isPlaceholder(value) {
-    return typeof value === 'string' && value.indexOf('{{') === 0;
-  }
+  /* ---------- Sheets ---------- */
+  function initSheets() {
+    var opener = null;
 
-  function el(tag, className, text) {
-    var node = document.createElement(tag);
-    if (className) node.className = className;
-    if (text) node.textContent = text;
-    return node;
-  }
+    function Sheet(host) {
+      var sheet = host.querySelector('.sheet');
+      var body = host.querySelector('.sheet-body');
+      var y = 0, h = 1, anim = null, drag = null;
 
-  function buildCard(src, marker) {
-    var kind = marker.dataset.kind || src.kind;
-    var title = marker.dataset.title || src.title;
-    var note = marker.dataset.note !== undefined ? marker.dataset.note : src.note;
-    var url = marker.dataset.url || src.url;
-    var linkLabel = marker.dataset.url
-      ? marker.dataset.url.replace(/^https?:\/\//, '')
-      : (src.label || src.url);
+      function render(val) {
+        y = val;
+        sheet.style.setProperty('--y', y + 'px');
+        host.style.setProperty('--p', Math.max(0, Math.min(1, 1 - y / h)).toFixed(3));
+      }
+      function stop() { if (anim) { var s = anim.stop(); anim = null; return s; } return { x: y, v: 0 }; }
 
-    var card = el('span', 'cite-card');
-    card.setAttribute('role', 'note');
-    card.appendChild(el('span', 'cite-k', kind));
-    card.appendChild(el('span', 'cite-t', title));
-    if (note) card.appendChild(el('span', 'cite-n', note));
+      function open() {
+        opener = document.activeElement;
+        host.showModal();
+        document.documentElement.style.overflow = 'hidden';
+        body.scrollTop = 0;
+        h = sheet.offsetHeight;
+        if (reduce) { render(0); return; }
+        render(h);
+        // Opened by a tap, not a throw: critically damped, no bounce
+        anim = spring({ from: h, to: 0, response: 0.42, damping: 1, onUpdate: render });
+      }
 
-    // No url: the card has no link line. An unfilled placeholder stays visible but is not a link.
-    if (!url) {
-      card.style.paddingBottom = '14px';
-    } else if (isPlaceholder(url)) {
-      card.appendChild(el('span', 'cite-u', linkLabel));
-    } else {
-      var a = el('a', 'cite-u', linkLabel);
-      a.href = url;
-      if (/^https?:/.test(url)) { a.target = '_blank'; a.rel = 'noopener'; }
-      card.appendChild(a);
+      function close(velocity, then) {
+        var s = stop();
+        function finish() {
+          host.close();
+          document.documentElement.style.overflow = '';
+          if (then) then(); else if (opener && opener.focus) opener.focus();
+        }
+        if (reduce) { render(h); finish(); return; }
+        // It leaves the way it came: back down, carrying the finger's speed
+        anim = spring({ from: s.x, to: h, velocity: velocity || s.v, response: 0.34, damping: 1, onUpdate: render, onDone: finish });
+      }
+
+      function settle(velocity) {
+        if (reduce) { render(0); return; }
+        // A thrown sheet that springs back may overshoot a little; a placed one does not
+        var damping = Math.abs(velocity) > 300 ? 0.8 : 1;
+        anim = spring({ from: y, to: 0, velocity: velocity, response: 0.3, damping: damping, onUpdate: render });
+      }
+
+      /* Drag: from the grabber, or from the content when it is scrolled to the top */
+      sheet.addEventListener('pointerdown', function (e) {
+        if (e.button !== 0) return;
+        if (e.target.closest('a, button, input, code')) return;
+        var onBody = body.contains(e.target);
+        if (onBody && (body.scrollTop > 0 || e.pointerType !== 'mouse')) return;
+        var s = stop();                       // grab it mid-flight, from where it is now
+        h = sheet.offsetHeight;
+        drag = { id: e.pointerId, offset: e.clientY - s.x, startY: e.clientY, moved: false, hist: [{ t: e.timeStamp, y: s.x }] };
+        try { sheet.setPointerCapture(e.pointerId); } catch (err) { /* pointer already gone: drag still tracks while inside */ }
+      });
+      sheet.addEventListener('pointermove', function (e) {
+        if (!drag || e.pointerId !== drag.id) return;
+        if (!drag.moved && Math.abs(e.clientY - drag.startY) < 6) return;   // a little hysteresis
+        drag.moved = true;
+        var raw = e.clientY - drag.offset;
+        render(raw < 0 ? -rubberband(-raw, h) : raw);                       // 1:1, resisting above the top
+        drag.hist.push({ t: e.timeStamp, y: y });
+        if (drag.hist.length > 6) drag.hist.shift();
+      });
+      function release(e) {
+        if (!drag || e.pointerId !== drag.id) return;
+        var hist = drag.hist, moved = drag.moved; drag = null;
+        if (!moved) { if (y !== 0) settle(0); return; }
+        var a = hist[0], b = hist[hist.length - 1];
+        var dt = (b.t - a.t) / 1000;
+        var v = dt > 0 ? (b.y - a.y) / dt : 0;                              // px per second
+        // Decide from where the gesture is going, not where it let go
+        if (y + project(v) > h * 0.45) close(v); else settle(v);
+      }
+      sheet.addEventListener('pointerup', release);
+      sheet.addEventListener('pointercancel', release);
+
+      host.querySelectorAll('[data-close]').forEach(function (el) { el.addEventListener('click', function () { close(0); }); });
+      host.addEventListener('cancel', function (e) { e.preventDefault(); close(0); });   // Escape
+      // A footnote link inside a sheet: close the sheet first, then go to the source in the footer
+      host.addEventListener('click', function (e) {
+        var fn = e.target.closest('a.fn');
+        if (!fn) return;
+        e.preventDefault();
+        var target = document.querySelector(fn.getAttribute('href'));
+        close(0, function () {
+          if (!target) return;
+          history.replaceState(null, '', fn.getAttribute('href'));
+          target.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
+          target.setAttribute('tabindex', '-1');
+          target.focus({ preventScroll: true });
+        });
+      });
+
+      return { open: open };
     }
 
-    marker.setAttribute('aria-label', 'Source ' + src.id + ', ' + kind.toLowerCase() + ': ' + title);
-    marker.setAttribute('aria-expanded', 'false');
-    return card;
-  }
-
-  function closeAll(except) {
-    document.querySelectorAll('.cite.is-open').forEach(function (c) {
-      if (c === except) return;
-      c.classList.remove('is-open');
-      var m = c.querySelector('.cite-m');
-      if (m) m.setAttribute('aria-expanded', 'false');
+    var sheets = {};
+    document.querySelectorAll('.sheet-host').forEach(function (host) { sheets[host.id] = new Sheet(host); });
+    document.querySelectorAll('[data-sheet]').forEach(function (btn) {
+      btn.addEventListener('click', function () { var s = sheets[btn.dataset.sheet]; if (s) s.open(); });
     });
   }
 
-  function initCiteBehaviour() {
-    // Tap or click toggles a card. Hover and focus also open it through CSS.
-    document.addEventListener('click', function (e) {
-      var marker = e.target.closest('.cite-m');
-      if (marker) {
-        var cite = marker.closest('.cite');
-        var open = !cite.classList.contains('is-open');
-        closeAll(cite);
-        cite.classList.remove('is-dismissed');
-        cite.classList.toggle('is-open', open);
-        marker.setAttribute('aria-expanded', String(open));
-        if (!open) cite.classList.add('is-dismissed');
-        return;
-      }
-      if (!e.target.closest('.cite-card')) closeAll(null);
-    });
-
-    // Escape closes the card and returns focus to its marker.
-    document.addEventListener('keydown', function (e) {
-      if (e.key !== 'Escape') return;
-      var cite = document.activeElement && document.activeElement.closest('.cite');
-      cite = cite || document.querySelector('.cite.is-open') || document.querySelector('.cite:hover');
-      if (!cite) return;
-      closeAll(null);
-      cite.classList.add('is-dismissed');
-      // A card opened by hover has no focus to return.
-      var m = cite.querySelector('.cite-m');
-      if (m && cite.contains(document.activeElement)) m.focus();
-    });
-
-    // A dismissed card can open again once focus or the pointer leaves it.
-    document.addEventListener('focusout', function (e) {
-      var cite = e.target.closest && e.target.closest('.cite');
-      if (cite && !cite.contains(e.relatedTarget)) {
-        cite.classList.remove('is-dismissed');
-        if (cite.classList.contains('is-open') && e.relatedTarget) closeAll(null);
-      }
-    });
-    document.querySelectorAll('.cite').forEach(function (cite) {
-      cite.addEventListener('mouseleave', function () { cite.classList.remove('is-dismissed'); });
-    });
-  }
-
-  function initCitations() {
-    var markers = document.querySelectorAll('.cite-m[data-cite]');
+  /* ---------- Citation cards: point at a marker to preview its source ----------
+     The marker stays a link to the footnote; the card is a preview on top of that.
+     It waits a moment on hover (so passing the pointer over text opens nothing), opens at once
+     on keyboard focus, grows from its marker, and the next card opens at once while one is up. */
+  function initCiteCards() {
+    var markers = document.querySelectorAll('a.fn');
     if (!markers.length) return;
 
-    fetch('citations.json')
-      .then(function (r) {
-        if (!r.ok) throw new Error('HTTP ' + r.status);
-        return r.json();
-      })
-      .then(function (data) {
-        var byId = {};
-        data.sources.forEach(function (s) { byId[s.id] = s; });
-        markers.forEach(function (marker) {
-          var src = byId[marker.dataset.cite];
-          if (!src) return;
-          marker.textContent = '[' + src.id + ']';
-          marker.insertAdjacentElement('afterend', buildCard(src, marker));
-        });
-      })
-      .catch(function (err) {
-        console.warn('Citation cards need citations.json over http(s). Open the site through a local server.', err);
-      });
+    var card = document.createElement('div');
+    card.className = 'fn-card';
+    card.id = 'fn-card';
+    card.setAttribute('role', 'tooltip');
+    card.hidden = true;
+    document.body.appendChild(card);
 
-    initCiteBehaviour();
-  }
+    var current = null, openTimer = 0, closeTimer = 0, warmUntil = 0;
+    var OPEN_DELAY = 140, CLOSE_DELAY = 220, WARM = 600;
 
-  /* ---------- Project details ---------- */
-  function initProjects() {
-    var buttons = document.querySelectorAll('[data-open]');
-    if (!buttons.length) return;
-
-    function select(id) {
-      document.querySelectorAll('[data-panel]').forEach(function (p) {
-        p.hidden = p.dataset.panel !== id;
-      });
-      document.querySelectorAll('[data-project]').forEach(function (c) {
-        c.classList.toggle('is-open', c.dataset.project === id);
-      });
-      buttons.forEach(function (b) {
-        b.setAttribute('aria-expanded', String(b.dataset.open === id));
-      });
+    function fill(marker) {
+      var src = document.querySelector(marker.getAttribute('href'));
+      if (!src) return false;
+      var copy = src.cloneNode(true);
+      copy.removeAttribute('id');
+      copy.querySelectorAll('.back').forEach(function (b) { b.remove(); });
+      card.innerHTML = '';
+      var num = document.createElement('span');
+      num.className = 'fn-card-num';
+      num.textContent = 'Source ' + marker.getAttribute('href').replace('#fn-', '');
+      var body = document.createElement('p');
+      body.className = 'fn-card-body';
+      body.innerHTML = copy.innerHTML.trim();
+      // A tooltip holds no Tab stops: the same link waits in the footnote the marker points to
+      body.querySelectorAll('a').forEach(function (a) { a.setAttribute('tabindex', '-1'); });
+      card.appendChild(num);
+      card.appendChild(body);
+      return true;
     }
 
-    buttons.forEach(function (b) {
-      b.addEventListener('click', function () { select(b.dataset.open); });
+    function place(marker) {
+      var r = marker.getBoundingClientRect();
+      var vw = document.documentElement.clientWidth, vh = window.innerHeight;
+      var w = card.offsetWidth, h = card.offsetHeight, gap = 10, edge = 12, navH = 56;
+      var above = r.top - gap - h > navH;               // prefer above, so the card points at its line
+      var top = above ? r.top - gap - h : r.bottom + gap;
+      if (!above && top + h > vh - edge) top = Math.max(navH, vh - edge - h);
+      var left = Math.min(Math.max(edge, r.left + r.width / 2 - w / 2), vw - w - edge);
+      card.style.left = left + 'px';
+      card.style.top = top + 'px';
+      // It grows out of the marker that opened it
+      card.style.transformOrigin = (r.left + r.width / 2 - left) + 'px ' + (above ? '100%' : '0%');
+    }
+
+    function show(marker, instant) {
+      clearTimeout(closeTimer);
+      if (current === marker && !card.hidden) return;
+      if (!fill(marker)) return;
+      // Inside a sheet the card must live in the sheet's top layer to be seen
+      var layer = marker.closest('dialog') || document.body;
+      if (card.parentNode !== layer) layer.appendChild(card);
+      if (current) current.removeAttribute('aria-describedby');
+      current = marker;
+      marker.setAttribute('aria-describedby', 'fn-card');
+      card.classList.toggle('instant', !!instant);
+      card.classList.remove('on');
+      card.hidden = false;
+      place(marker);
+      void card.offsetWidth;                            // start the entrance from the resting state
+      card.classList.add('on');
+    }
+
+    function hide() {
+      clearTimeout(openTimer);
+      if (card.hidden) return;
+      warmUntil = performance.now() + WARM;
+      card.classList.remove('on');
+      if (current) current.removeAttribute('aria-describedby');
+      current = null;
+      setTimeout(function () { if (!card.classList.contains('on')) card.hidden = true; }, 160);
+    }
+
+    function scheduleShow(marker) {
+      clearTimeout(openTimer);
+      clearTimeout(closeTimer);
+      var warm = !card.hidden || performance.now() < warmUntil;
+      if (warm) { show(marker, true); return; }
+      openTimer = setTimeout(function () { show(marker, false); }, OPEN_DELAY);
+    }
+    function scheduleHide() {
+      clearTimeout(openTimer);
+      clearTimeout(closeTimer);
+      closeTimer = setTimeout(hide, CLOSE_DELAY);       // time to move the pointer into the card
+    }
+
+    var finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
+    markers.forEach(function (m) {
+      m.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse' || finePointer.matches) scheduleShow(m); });
+      m.addEventListener('pointerleave', scheduleHide);
+      m.addEventListener('focus', function () { if (m.matches(':focus-visible')) show(m, true); });
+      m.addEventListener('blur', function (e) { if (!card.contains(e.relatedTarget)) scheduleHide(); });
+      m.addEventListener('click', hide);                // the link still goes to the footnote
     });
-    select('study');
-  }
-
-  /* ---------- Pipeline reveal ---------- */
-  function initPipeline() {
-    var pipe = document.getElementById('pipe');
-    if (!pipe || reduceMotion || !('IntersectionObserver' in window)) return;
-
-    // Skip the reveal if the row is already on screen at load.
-    var rect = pipe.getBoundingClientRect();
-    if (rect.top < window.innerHeight && rect.bottom > 0) return;
-
-    pipe.classList.add('is-armed');
-    var io = new IntersectionObserver(function (entries) {
-      if (entries.some(function (e) { return e.isIntersecting; })) {
-        pipe.classList.add('is-in');
-        io.disconnect();
+    card.addEventListener('pointerenter', function () { clearTimeout(closeTimer); });
+    card.addEventListener('pointerleave', scheduleHide);
+    card.addEventListener('focusout', function (e) { if (!card.contains(e.relatedTarget) && e.relatedTarget !== current) scheduleHide(); });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && !card.hidden) {
+        var m = current; hide();
+        if (m && card.contains(document.activeElement)) m.focus();
+        e.preventDefault();                             // Escape closes the card first, not the sheet under it
+        e.stopPropagation();
       }
-    }, { threshold: 0.15 });
-    io.observe(pipe);
+    }, true);
+    // Any scroll (the page or a sheet) moves the marker away, so the card closes
+    document.addEventListener('scroll', function () { if (!card.hidden) hide(); }, { passive: true, capture: true });
+    window.addEventListener('resize', hide);
   }
 
-  initTheme();
-  initCitations();
-  initProjects();
-  initPipeline();
+  initReveal();
+  initNav();
+  initGallery();
+  initSheets();
+  initCiteCards();
 })();
