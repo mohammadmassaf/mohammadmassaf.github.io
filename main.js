@@ -1,4 +1,4 @@
-/* Portfolio behaviour: entrances, nav state, the steps gallery, and project sheets
+/* Portfolio behaviour: entrances, nav state, citation cards, and the sheets
    that follow the finger (springs, velocity hand-off, momentum projection, rubber-banding). */
 (function () {
   'use strict';
@@ -72,8 +72,7 @@
       entries.forEach(function (e) {
         if (!e.isIntersecting) return;
         Object.keys(links).forEach(function (k) { links[k].removeAttribute('aria-current'); });
-        // Sections inside the case study carry data-nav="forge", so its link stays lit through all of them
-        var a = links[e.target.dataset.nav || e.target.id];
+        var a = links[e.target.id];
         if (a) a.setAttribute('aria-current', 'location');
       });
     }, { rootMargin: '-45% 0px -54% 0px' });
@@ -87,42 +86,6 @@
       nav.classList.toggle('on-dark', under.size > 0);
     }, { rootMargin: '0px 0px -95% 0px' });
     document.querySelectorAll('main > section.dark').forEach(function (s) { io2.observe(s); });
-  }
-
-  /* ---------- Gallery: native momentum scroll, dots and paddles that track it ---------- */
-  function initGallery() {
-    var track = document.getElementById('track');
-    if (!track) return;
-    var slides = track.querySelectorAll('.slide');
-    var dots = document.querySelectorAll('.dot');
-    var prev = document.querySelector('.paddle[data-dir="-1"]');
-    var next = document.querySelector('.paddle[data-dir="1"]');
-
-    // A spacer after the last slide (CSS) lets every slide rest at the left edge, so each dot has its own stop
-    function maxScroll() { return Math.max(0, track.scrollWidth - track.clientWidth); }
-    function stepWidth() { return slides.length > 1 ? slides[1].offsetLeft - slides[0].offsetLeft : track.clientWidth; }
-    function index() { return Math.max(0, Math.min(slides.length - 1, Math.round(track.scrollLeft / stepWidth()))); }
-    function go(i) {
-      i = Math.max(0, Math.min(slides.length - 1, i));
-      track.scrollTo({ left: i * stepWidth(), behavior: reduce ? 'auto' : 'smooth' });
-    }
-    function sync() {
-      var i = index(), max = maxScroll() - 2;
-      dots.forEach(function (d, n) { d.setAttribute('aria-current', String(n === i)); });
-      prev.disabled = track.scrollLeft <= 2;
-      next.disabled = track.scrollLeft >= max;
-    }
-
-    prev.addEventListener('click', function () { go(index() - 1); });
-    next.addEventListener('click', function () { go(index() + 1); });
-    dots.forEach(function (d, n) { d.addEventListener('click', function () { go(n); }); });
-    track.addEventListener('scroll', function () { requestAnimationFrame(sync); }, { passive: true });
-    track.addEventListener('keydown', function (e) {
-      if (e.key === 'ArrowRight') { e.preventDefault(); go(index() + 1); }
-      if (e.key === 'ArrowLeft') { e.preventDefault(); go(index() - 1); }
-    });
-    window.addEventListener('resize', sync);
-    sync();
   }
 
   /* ---------- Sheets ---------- */
@@ -141,9 +104,10 @@
       }
       function stop() { if (anim) { var s = anim.stop(); anim = null; return s; } return { x: y, v: 0 }; }
 
-      function open() {
-        opener = document.activeElement;
+      function open(from) {
+        opener = from || document.activeElement;
         host.showModal();
+        host.scrollTop = 0;                   // focusing the close button must not scroll the dialog
         document.documentElement.style.overflow = 'hidden';
         body.scrollTop = 0;
         h = sheet.offsetHeight;
@@ -229,6 +193,30 @@
     document.querySelectorAll('.sheet-host').forEach(function (host) { sheets[host.id] = new Sheet(host); });
     document.querySelectorAll('[data-sheet]').forEach(function (btn) {
       btn.addEventListener('click', function () { var s = sheets[btn.dataset.sheet]; if (s) s.open(); });
+    });
+    // A footnote's back-link may point at a mention inside a sheet: open that sheet, then show the mention
+    document.addEventListener('click', function (e) {
+      var back = e.target.closest('a.back');
+      if (!back) return;
+      var target = document.querySelector(back.getAttribute('href'));
+      var host = target && target.closest('dialog.sheet-host');
+      if (!host || !sheets[host.id]) return;
+      e.preventDefault();
+      sheets[host.id].open(back);
+      setTimeout(function () {
+        var body = host.querySelector('.sheet-body');
+        // On a phone the steps are a sideways row: bring the cited card to the row's start first
+        var row = target.closest('.steps-grid');
+        var card = target.closest('.step-card');
+        if (row && card && row.scrollWidth > row.clientWidth) {
+          var padLeft = parseFloat(getComputedStyle(row).paddingLeft) || 0;
+          var dx = card.getBoundingClientRect().left - row.getBoundingClientRect().left - padLeft;
+          row.scrollTo({ left: row.scrollLeft + dx, behavior: 'auto' });
+        }
+        var off = target.getBoundingClientRect().top - body.getBoundingClientRect().top;
+        body.scrollTo({ top: body.scrollTop + off - body.clientHeight / 2, behavior: reduce ? 'auto' : 'smooth' });
+        target.focus({ preventScroll: true });
+      }, reduce ? 0 : 450);
     });
   }
 
@@ -351,7 +339,6 @@
 
   initReveal();
   initNav();
-  initGallery();
   initSheets();
   initCiteCards();
 })();

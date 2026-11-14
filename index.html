@@ -60,13 +60,18 @@
   </figure>
 </section>
 
-<!-- 2. GROUNDED FORGE: black canvas, the flagship -->
+<!-- 2. GROUNDED FORGE: black canvas, the flagship, kept brief; the full story opens in a sheet -->
 <section id="forge" class="dark tile" aria-labelledby="forge-title">
   <div class="wrap center">
     <h2 class="headline reveal" id="forge-title">Grounded Forge.</h2>
     <p class="subhead reveal">Every claim cites a source. A Critic strikes <s>the rest</s>.<a class="fn" href="#fn-3" aria-label="Source 3" id="r-3a">3</a></p>
+    <div class="forge-stats reveal">
+      <p class="forge-stat"><b>40/40</b><span>claims grounded<a class="fn" href="#fn-2" aria-label="Source 2" id="r-2h">2</a></span></p>
+      <p class="forge-stat"><b>20/20</b><span>recall@10<a class="fn" href="#fn-2" aria-label="Source 2" id="r-2b">2</a></span></p>
+    </div>
     <div class="actions reveal">
       <a class="pill" href="https://huggingface.co/spaces/mohammad778/grounded-forge" target="_blank" rel="noopener">Try the live demo</a>
+      <button type="button" class="more" data-sheet="sheet-forge" aria-haspopup="dialog" aria-label="Learn how Grounded Forge works">Learn how it works</button>
       <a class="more" href="https://github.com/mohammadmassaf/GroundedForge" target="_blank" rel="noopener">View the repo</a>
     </div>
   </div>
@@ -78,35 +83,32 @@
   </figure>
 </section>
 
-<!-- 3. WHAT IT DOES: light grey canvas, two tiles -->
-<section class="alt tile" data-nav="forge" aria-labelledby="what-title">
-  <div class="wrap">
-    <h2 class="headline reveal" id="what-title">What it does.</h2>
-    <p class="lead reveal">Grounded Forge turns your own documents into cited artifacts.<a class="fn" href="#fn-1" aria-label="Source 1" id="r-1b">1</a></p>
-    <div class="duo">
-      <article class="card reveal">
-        <p class="card-kicker">Study mode</p>
-        <h3 class="card-title">Course PDFs become a cited quiz.</h3>
-      </article>
-      <article class="card reveal">
-        <p class="card-kicker">Job mode</p>
-        <h3 class="card-title">Git history and notes become cited CV bullets and interview answers.</h3>
-      </article>
-    </div>
-    <p class="note reveal"><s>Two apps.</s> Both modes share one engine.</p>
-  </div>
-</section>
+<!-- The full Grounded Forge story: a sheet that rises from the bottom, like the project sheets -->
+<dialog class="sheet-host" id="sheet-forge" aria-labelledby="sheet-forge-title">
+  <div class="scrim" data-close></div>
+  <div class="sheet sheet-wide">
+    <div class="grabber" aria-hidden="true"></div>
+    <button type="button" class="sheet-x" data-close aria-label="Close">×</button>
+    <div class="sheet-body">
+      <p class="card-kicker">Flagship project</p>
+      <h2 class="sheet-title" id="sheet-forge-title">Grounded Forge</h2>
+      <p class="lead">Grounded Forge turns your own documents into cited artifacts.<a class="fn" href="#fn-1" aria-label="Source 1" id="r-1b">1</a></p>
+      <div class="duo duo-sheet">
+        <article class="card">
+          <p class="card-kicker">Study mode</p>
+          <h3 class="card-title">Course PDFs become a cited quiz.</h3>
+        </article>
+        <article class="card">
+          <p class="card-kicker">Job mode</p>
+          <h3 class="card-title">Git history and notes become cited CV bullets and interview answers.</h3>
+        </article>
+      </div>
+      <p class="note"><s>Two apps.</s> Both modes share one engine.</p>
 
-<!-- 4. HOW IT WORKS: a gallery you can swipe or step through -->
-<section class="light tile" data-nav="forge" aria-labelledby="how-title">
-  <div class="wrap">
-    <h2 class="headline reveal" id="how-title">How it works.</h2>
-    <p class="lead reveal">Five steps, from your files to a checked answer.</p>
-  </div>
-  <div class="gallery" id="gallery">
-    <ol class="gallery-track" id="track" tabindex="0" aria-label="The five steps">
-      <!-- Each step is shown as a small piece of the product, rebuilt in this page's style from the demo's real data -->
-      <li class="slide">
+      <h3 class="sheet-head">How it works.</h3>
+      <p class="sheet-sub">Five steps, from your files to a checked answer.</p>
+      <ol class="steps-grid" aria-label="The five steps">
+      <li class="step-card">
         <div class="stage">
           <div class="ui">
             <div class="ui-head"><span>Demo corpus</span><span class="ui-quiet">526 chunks</span></div>
@@ -119,9 +121,9 @@
             <p class="ui-foot">UDP, IP and TCP, the three public RFCs<a class="fn" href="#fn-4" aria-label="Source 4" id="r-4a">4</a></p>
           </div>
         </div>
-        <div class="slide-copy"><h3>Ingest.</h3><p>Your own documents: course PDFs, git history and notes.</p></div>
+        <div class="step-copy"><h4>Ingest.</h4><p>Your own documents: course PDFs, git history and notes.</p></div>
       </li>
-      <li class="slide">
+      <li class="step-card">
         <div class="stage">
           <div class="ui">
             <div class="search"><span class="lens" aria-hidden="true"></span>UDP checksum and the pseudo header</div>
@@ -134,9 +136,9 @@
             <p class="ui-foot">The eval pipeline: wide until the last stage, then narrowed<a class="fn" href="#fn-5" aria-label="Source 5" id="r-5a">5</a></p>
           </div>
         </div>
-        <div class="slide-copy"><h3>Retrieve.</h3><p>BM25 plus local embeddings in ChromaDB, then a cross-encoder reranker.</p></div>
+        <div class="step-copy"><h4>Retrieve.</h4><p>BM25 plus local embeddings in ChromaDB, then a cross-encoder reranker.</p></div>
       </li>
-      <li class="slide">
+      <li class="step-card">
         <div class="stage">
           <div class="ui">
             <p class="q"><span class="qn">Q1</span>Which fields are included in the pseudo header used for the UDP checksum?</p>
@@ -145,9 +147,9 @@
             <p class="cite-chip"><b>rfc768_p2_c1</b> rfc768.txt · p.2</p>
           </div>
         </div>
-        <div class="slide-copy"><h3>Generate.</h3><p>The Generator sees only retrieved chunks and cites chunk IDs.</p></div>
+        <div class="step-copy"><h4>Generate.</h4><p>The Generator sees only retrieved chunks and cites chunk IDs.</p></div>
       </li>
-      <li class="slide">
+      <li class="step-card">
         <div class="stage">
           <div class="ui">
             <div class="claim">
@@ -161,9 +163,9 @@
             </div>
           </div>
         </div>
-        <div class="slide-copy"><h3>Critic.</h3><p>Checks each claim against its cited evidence. Strikes what the source does not support.</p></div>
+        <div class="step-copy"><h4>Critic.</h4><p>Checks each claim against its cited evidence. Strikes what the source does not support.</p></div>
       </li>
-      <li class="slide">
+      <li class="step-card">
         <div class="stage">
           <div class="ui">
             <div class="ui-head"><span>Eval run</span><span class="ui-quiet">2026-08-21</span></div>
@@ -172,92 +174,55 @@
             <p class="ui-foot">openai/gpt-oss-20b · a fixed 20-question set<a class="fn" href="#fn-2" aria-label="Source 2" id="r-2f">2</a></p>
           </div>
         </div>
-        <div class="slide-copy"><h3>Evaluate.</h3><p>Grounding and recall@10, measured on a fixed eval set.</p></div>
+        <div class="step-copy"><h4>Evaluate.</h4><p>Grounding and recall@10, measured on a fixed eval set.</p></div>
       </li>
     </ol>
-    <div class="gallery-ctl">
-      <div class="dots" role="group" aria-label="Choose a step">
-        <button type="button" class="dot" aria-label="Step 1, Ingest" aria-current="true"></button>
-        <button type="button" class="dot" aria-label="Step 2, Retrieve"></button>
-        <button type="button" class="dot" aria-label="Step 3, Generate"></button>
-        <button type="button" class="dot" aria-label="Step 4, Critic"></button>
-        <button type="button" class="dot" aria-label="Step 5, Evaluate"></button>
-      </div>
-      <div class="paddles">
-        <button type="button" class="paddle" data-dir="-1" aria-label="Previous step"><span aria-hidden="true">‹</span></button>
-        <button type="button" class="paddle" data-dir="1" aria-label="Next step"><span aria-hidden="true">›</span></button>
-      </div>
-    </div>
-  </div>
-</section>
 
-<!-- 5. THE CRITIC PATH: black canvas -->
-<section class="dark tile" data-nav="forge" aria-labelledby="critic-title">
-  <div class="wrap">
-    <h2 class="headline reveal" id="critic-title">The Critic path.</h2>
-    <p class="lead reveal">An unsupported claim is struck, shown struck, and regenerated.<a class="fn" href="#fn-1" aria-label="Source 1" id="r-1c">1</a> <span class="quiet">Illustration, not real output.</span></p>
-    <ul class="verdicts">
-      <li class="verdict-row reveal"><p>A claim that its cited chunk supports. <span class="chunk">chunk_12</span></p><span class="badge">Kept</span></li>
-      <li class="verdict-row reveal"><p><s>A claim that its cited chunk does not support.</s> <span class="chunk">chunk_07</span></p><span class="badge badge-struck">Struck</span></li>
-      <li class="verdict-row reveal"><p>The same claim, rewritten from the evidence. <span class="chunk">chunk_09</span></p><span class="badge">Checked again, kept</span></li>
+      <h3 class="sheet-head">The Critic path.</h3>
+      <p class="sheet-sub">An unsupported claim is struck, shown struck, and regenerated.<a class="fn" href="#fn-1" aria-label="Source 1" id="r-1c">1</a> Illustration, not real output.</p>
+      <ul class="verdicts">
+      <li class="verdict-row"><p>A claim that its cited chunk supports. <span class="chunk">chunk_12</span></p><span class="badge">Kept</span></li>
+      <li class="verdict-row"><p><s>A claim that its cited chunk does not support.</s> <span class="chunk">chunk_07</span></p><span class="badge badge-struck">Struck</span></li>
+      <li class="verdict-row"><p>The same claim, rewritten from the evidence. <span class="chunk">chunk_09</span></p><span class="badge">Checked again, kept</span></li>
     </ul>
-  </div>
-</section>
 
-<!-- 6. KEY DECISIONS: a bento grid on light grey -->
-<section class="alt tile" data-nav="forge" aria-labelledby="dec-title">
-  <div class="wrap">
-    <h2 class="headline reveal" id="dec-title">Key decisions.</h2>
-    <div class="bento">
-      <article class="card card-big reveal">
-        <h3 class="card-title">A hand-built agent loop.</h3>
-        <p>Generator, Critic and Refiner. <s>LangChain</s> <s>LlamaIndex</s> No framework.</p>
-      </article>
-      <article class="card reveal">
-        <h3 class="card-title">A closed-book Generator.</h3>
-        <p>It sees only retrieved chunks and must cite chunk IDs.</p>
-      </article>
-      <article class="card reveal">
-        <h3 class="card-title">A Critic with no memory.</h3>
-        <p>It has no memory of generation. It checks each claim against its cited evidence only.</p>
-      </article>
-      <article class="card reveal">
-        <h3 class="card-title">Every run leaves a trace.</h3>
-        <p>Every run writes a JSONL trace, so any struck claim can be explained.<a class="fn" href="#fn-7" aria-label="Source 7" id="r-7a">7</a></p>
-      </article>
-      <article class="card reveal">
-        <h3 class="card-title">Free tools only.</h3>
-        <p>Groq, local sentence-transformers embeddings, local ChromaDB, BM25 and a cross-encoder reranker.</p>
-      </article>
-    </div>
-  </div>
-</section>
+      <h3 class="sheet-head">Key decisions.</h3>
+      <ul class="decisions">
+        <li><h4>A hand-built agent loop.</h4><p>Generator, Critic and Refiner. <s>LangChain</s> <s>LlamaIndex</s> No framework.</p></li>
+        <li><h4>A closed-book Generator.</h4><p>It sees only retrieved chunks and must cite chunk IDs.</p></li>
+        <li><h4>A Critic with no memory.</h4><p>It has no memory of generation. It checks each claim against its cited evidence only.</p></li>
+        <li><h4>Every run leaves a trace.</h4><p>Every run writes a JSONL trace, so any struck claim can be explained.<a class="fn" href="#fn-7" aria-label="Source 7" id="r-7a">7</a></p></li>
+        <li><h4>Free tools only.</h4><p>Groq, local sentence-transformers embeddings, local ChromaDB, BM25 and a cross-encoder reranker.</p></li>
+      </ul>
 
-<!-- 7. RESULTS: big numbers on white -->
-<section class="light tile" data-nav="forge" aria-labelledby="res-title">
-  <div class="wrap">
-    <h2 class="headline reveal" id="res-title">Results.</h2>
-    <div class="stats">
-      <div class="stat reveal">
-        <p class="stat-num">40/40</p>
-        <p class="stat-say">claims verified against their sources. Grounding, 100%.<a class="fn" href="#fn-2" aria-label="Source 2" id="r-2b">2</a></p>
+      <h3 class="sheet-head">Results.</h3>
+      <div class="stats">
+        <div class="stat">
+          <p class="stat-num">40/40</p>
+          <p class="stat-say">claims verified against their sources. Grounding, 100%.<a class="fn" href="#fn-2" aria-label="Source 2" id="r-2c">2</a></p>
+        </div>
+        <div class="stat">
+          <p class="stat-num">20/20</p>
+          <p class="stat-say">questions had their answer in the top 10 retrieved chunks. Recall@10, 100%.<a class="fn" href="#fn-2" aria-label="Source 2" id="r-2g">2</a></p>
+        </div>
       </div>
-      <div class="stat reveal">
-        <p class="stat-num">20/20</p>
-        <p class="stat-say">questions had their answer in the top 10 retrieved chunks. Recall@10, 100%.<a class="fn" href="#fn-2" aria-label="Source 2" id="r-2c">2</a></p>
-      </div>
-    </div>
-    <p class="quiet reveal">Measured 2026-08-21 on openai/gpt-oss-20b.</p>
-    <blockquote class="quote reveal">
+      <p class="quiet">Measured 2026-08-21 on openai/gpt-oss-20b.</p>
+      <blockquote class="quote">
       <p>When Groq retired the model, grounding dropped 22 points. I fixed the prompt and re-measured.<a class="fn" href="#fn-8" aria-label="Source 8" id="r-8a">8</a> Every retrieval number reproduced exactly, because that half runs locally.<a class="fn" href="#fn-2" aria-label="Source 2" id="r-2d">2</a></p>
       <footer>Field note · a retired model</footer>
     </blockquote>
-    <h3 class="chips-head reveal">Stack</h3>
-    <ul class="chips reveal" aria-label="Stack">
+
+      <h3 class="chips-head">Stack</h3>
+      <ul class="chips" aria-label="Stack">
       <li>Python</li><li>Groq</li><li>ChromaDB</li><li>sentence-transformers</li><li>BM25</li><li>Gradio</li><li>Docker</li><li>GitHub Actions</li>
     </ul>
+      <div class="actions">
+        <a class="pill" href="https://huggingface.co/spaces/mohammad778/grounded-forge" target="_blank" rel="noopener">Try the live demo</a>
+        <a class="more" href="https://github.com/mohammadmassaf/GroundedForge" target="_blank" rel="noopener">View the repo</a>
+      </div>
+    </div>
   </div>
-</section>
+</dialog>
 
 <!-- 8. MORE PROJECTS: two tiles; "Learn more" opens a sheet -->
 <section id="projects" class="alt tile" aria-labelledby="proj-title">
