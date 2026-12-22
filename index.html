@@ -46,7 +46,7 @@
     <p class="eyebrow reveal">Mohammad Assaf · AI Engineer</p>
     <h1 class="display reveal" id="hero-title">AI that shows<br>its sources.</h1>
     <p class="subhead reveal">I build AI systems that prove their answers,<a class="fn" href="#fn-1" aria-label="Source 1" id="r-1a">1</a> and I measure whether they do.<a class="fn" href="#fn-2" aria-label="Source 2" id="r-2a">2</a></p>
-    <p class="status reveal">RAG, agents and evaluation · 3rd-year CS student · open to AI engineering internships</p>
+    <p class="status reveal">RAG, agents and evaluation · final-year CS student · open to AI engineering internships</p>
     <div class="actions reveal">
       <a class="pill" href="assets/Mohammad_Assaf_CV.pdf" download>Download CV</a>
       <a class="more" href="#forge">See the work</a>
@@ -206,7 +206,7 @@
           <p class="stat-say">questions had their answer in the top 10 retrieved chunks. Recall@10, 100%.<a class="fn" href="#fn-2" aria-label="Source 2" id="r-2g">2</a></p>
         </div>
       </div>
-      <p class="quiet">Measured 2026-08-21 on openai/gpt-oss-20b.</p>
+      <p class="quiet">Measured 2026-08-21 on openai/gpt-oss-20b. The Critic runs on the same model, and no human has labelled its verdicts yet.</p>
       <blockquote class="quote">
       <p>When Groq retired the model, grounding dropped 22 points. I fixed the prompt and re-measured.<a class="fn" href="#fn-8" aria-label="Source 8" id="r-8a">8</a> Every retrieval number reproduced exactly, because that half runs locally.<a class="fn" href="#fn-2" aria-label="Source 2" id="r-2d">2</a></p>
       <footer>Field note · a retired model</footer>
@@ -243,9 +243,9 @@
       </article>
       <article class="ptile reveal">
         <div class="ptile-copy">
-          <p class="card-kicker">Full-stack AI app</p>
+          <p class="card-kicker">AI app</p>
           <h3 class="ptile-title">MealWise</h3>
-          <p>An AI meal planner with verified nutrition.<a class="fn" href="#fn-9" aria-label="Source 9" id="r-9a">9</a></p>
+          <p>An AI meal planner with a USDA calorie lookup.<a class="fn" href="#fn-9" aria-label="Source 9" id="r-9a">9</a></p>
           <button type="button" class="more" data-sheet="sheet-meal" aria-haspopup="dialog" aria-label="Learn more about MealWise">Learn more</button>
         </div>
         <div class="shot shot-bleed">
@@ -346,12 +346,12 @@
       <ul class="ticks">
         <li>Tracks courses, past exams, topics, a ranked study plan and logged study hours.</li>
         <li><s>The server calls a model.</s> The server never calls a model. The host app (Claude) generates. The server stores, validates and schedules, through a two-tool contract.</li>
-        <li>20+ MCP tools with a uniform error shape: <code>{code, message, field_errors, fix}</code>.</li>
+        <li>33 MCP tools with a uniform error shape: <code>{code, message, field_errors, fix}</code>.</li>
         <li>Ships with a plugin of slash commands: <code>/study-plan, /study-day, /add-chapter, /explain-chapter</code>.</li>
         <li>Daily database snapshots, Alembic migrations, and CI that tests both SQLite and PostgreSQL.</li>
       </ul>
       <ul class="chips" aria-label="Stack"><li>Python 3.13</li><li>MCP SDK</li><li>SQLAlchemy</li><li>Alembic</li><li>uv</li><li>pytest</li></ul>
-      <div class="actions"><a class="pill" href="https://github.com/mohammadmassaf/STUDYSYSTEM" target="_blank" rel="noopener">View the repo</a></div>
+      <div class="actions"><a class="pill" href="https://github.com/mohammadmassaf/STUDYSYSTEM" target="_blank" rel="noopener">View the repo</a><a class="more" href="https://pypi.org/project/studysystem/" target="_blank" rel="noopener">View on PyPI</a></div>
     </div>
   </div>
 </dialog>
@@ -362,19 +362,20 @@
     <div class="grabber" aria-hidden="true"></div>
     <button type="button" class="sheet-x" data-close aria-label="Close">×</button>
     <div class="sheet-body">
-      <p class="card-kicker">Full-stack AI app</p>
+      <p class="card-kicker">AI app</p>
       <h2 class="sheet-title" id="sheet-meal-title">MealWise</h2>
-      <p class="lead">An AI meal planner with verified nutrition.</p>
+      <p class="lead">An AI meal planner with a USDA calorie lookup.</p>
       <div class="shot">
         <div class="shot-bar" aria-hidden="true"><span class="lights"></span><span class="url">mealwise-iota.vercel.app</span></div>
         <img src="assets/img/mw-features.webp" width="1600" height="474" loading="lazy" alt="MealWise's features: AI-generated plans and real nutrition data.">
       </div>
       <ul class="ticks">
         <li>Generates multi-day meal plans with recipes and ingredient lists from Gemini.<a class="fn" href="#fn-9" aria-label="Source 9">9</a></li>
-        <li><s>Trusts the model's calorie counts.</s> Checks calorie counts against the USDA food database through function calling.</li>
+        <li>The model can look up calories in the USDA food database through a tool.</li>
+        <li>I built the backend. The React frontend is AI-generated.</li>
         <li>JWT auth, saved plans, and "regenerate one day".</li>
       </ul>
-      <ul class="chips" aria-label="Stack"><li>FastAPI</li><li>PostgreSQL</li><li>SQLAlchemy</li><li>Gemini 2.5 Flash</li><li>React 19</li><li>TypeScript</li><li>TanStack Query</li></ul>
+      <ul class="chips" aria-label="Stack"><li>FastAPI</li><li>PostgreSQL</li><li>SQLAlchemy</li><li>Gemini 2.5 Flash</li></ul>
       <div class="actions">
         <a class="pill" href="https://mealwise-iota.vercel.app" target="_blank" rel="noopener">Try the live demo</a>
         <a class="more" href="https://github.com/mohammadmassaf/mealwise" target="_blank" rel="noopener">View the repo</a>
